@@ -10,7 +10,8 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Dd]emo/
-
+/[Aa]ssets/[Mm]anual[Tt]esting/*.csv
+/[Aa]ssets/[Mm]anual[Tt]esting/*.csv.meta
 
 sysinfo.txt
 *.stacktrace
