@@ -1,0 +1,511 @@
+{
+    "DatabaseName": "_1_Pyramids_Pareto",
+    "DatabaseNameGenerated": "_1_Pyramids_Pareto_Balancing_MaxMin",
+    "MaxGenerations": 1000,
+    "TestingMaxReruns": 100,
+    "MaxRunCount": 5,
+    "CompleteXSuccessfulRuns": 5,
+    "CustomTableName": "",
+    "OverrideTableName": false,
+    "FrameworkMode": "BALANCING",
+    "BalancingMode": "Multi-Objective",
+    "MultiObjectiveMode": "Scalarised",
+    "EvaluationScoreTolerance": 0.009999999776482582,
+    "TestingMode": "",
+    "ignoreConcurrentRuns": false,
+    "populationSize": 200,
+    "mutationRate": 0.20000000298023225,
+    "elitism": 20,
+    "RepeatEntireTest": 10,
+    "GenerateXCandidates": 10,
+    "ConcurrentFailedCandidates": 5,
+    "MaxCandidates": 30,
+    "GeneratedParameterPrecison": 3,
+    "AutoRun": true,
+    "MultiObjectiveEvaluationMethod": "MaxMin (Maximise Minimise)",
+    "TestingAggregationMethods": [
+        "MaxMin (Maximise Minimise)",
+        "Arithmetic Mean (Simple Average)"
+    ],
+    "softmaxFactor": 1.0,
+    "threshold": 0.5,
+    "allWatchVariableOptions": [],
+    "watchVariableOptions": [
+        "m_AgentRunSpeed",
+        "m_AgentRotationSpeed",
+        "m_StonePyramidQuantity1",
+        "m_StonePyramidQuantity2",
+        "m_StonePyramidQuantity3",
+        "m_StonePyramidQuantity4",
+        "m_StonePyramidQuantity5",
+        "m_StonePyramidQuantity6",
+        "m_SuccessfulRuns",
+        "m_LevelEndTime",
+        "m_AverageCompletionTime",
+        "m_AverageFindButtonTime"
+    ],
+    "objectivesAllWatchVariableOptions": [],
+    "objectivesWatchVariableOptions": [
+        "m_AgentRunSpeed",
+        "m_AgentRotationSpeed",
+        "m_StonePyramidQuantity1",
+        "m_StonePyramidQuantity2",
+        "m_StonePyramidQuantity3",
+        "m_StonePyramidQuantity4",
+        "m_StonePyramidQuantity5",
+        "m_StonePyramidQuantity6",
+        "m_SuccessfulRuns",
+        "m_LevelEndTime",
+        "m_AverageCompletionTime",
+        "m_AverageFindButtonTime"
+    ],
+    "_balancerConfigItemGroupData": [
+        {
+            "script": {
+                "instanceID": 19870
+            },
+            "scriptClassName": "PyramidAgent, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "PyramidAgent",
+            "DefaultMinBound": 0.0,
+            "DefaultMaxBound": 0.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_AgentRunSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 1.0,
+                    "MaxBound": 10.0,
+                    "CurrentValue": 4.442999839782715,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_AgentRotationSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 50.0,
+                    "MaxBound": 200.0,
+                    "CurrentValue": 130.11700439453126,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_StonePyramidQuantity1",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 0.0,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 2.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_StonePyramidQuantity2",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 0.0,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 2.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_StonePyramidQuantity3",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 0.0,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 1.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_StonePyramidQuantity4",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 0.0,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 1.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_StonePyramidQuantity5",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 0.0,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 2.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_StonePyramidQuantity6",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 0.0,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 2.0,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "_balancerConfigObjectiveItemGroupData": [
+        {
+            "script": {
+                "instanceID": 19870
+            },
+            "scriptClassName": "PyramidAgent, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "balancerConfigObjectiveItemData": [
+                {
+                    "enabled": true,
+                    "permutationId": "C",
+                    "objectiveVariableName": "m_AverageCompletionTime",
+                    "maximisedMinimised": false,
+                    "lowerBound": 10.0,
+                    "upperBound": 30.0,
+                    "minBound": 0.0,
+                    "maxBound": 60.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "B",
+                    "objectiveVariableName": "m_AverageFindButtonTime",
+                    "maximisedMinimised": false,
+                    "lowerBound": 5.0,
+                    "upperBound": 15.0,
+                    "minBound": 0.0,
+                    "maxBound": 60.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "S",
+                    "objectiveVariableName": "m_SuccessfulRuns",
+                    "maximisedMinimised": true,
+                    "lowerBound": 2.0,
+                    "upperBound": 20.0,
+                    "minBound": 0.0,
+                    "maxBound": 20.0,
+                    "weight": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "totalConfigItems": 8,
+    "useWeights": false,
+    "_balancerConfigTestingItem": [
+        {
+            "enabled": true,
+            "variable": "m_AgentRunSpeed",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 4.038000106811523
+                },
+                {
+                    "value": 4.038000106811523
+                },
+                {
+                    "value": 4.038000106811523
+                },
+                {
+                    "value": 4.038000106811523
+                },
+                {
+                    "value": 2.138000011444092
+                },
+                {
+                    "value": 4.265999794006348
+                },
+                {
+                    "value": 4.265999794006348
+                },
+                {
+                    "value": 4.265999794006348
+                },
+                {
+                    "value": 4.265999794006348
+                },
+                {
+                    "value": 4.265999794006348
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_AgentRotationSpeed",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 158.58700561523438
+                },
+                {
+                    "value": 158.58700561523438
+                },
+                {
+                    "value": 158.58700561523438
+                },
+                {
+                    "value": 158.58700561523438
+                },
+                {
+                    "value": 136.7270050048828
+                },
+                {
+                    "value": 136.7270050048828
+                },
+                {
+                    "value": 103.63899993896485
+                },
+                {
+                    "value": 125.06099700927735
+                },
+                {
+                    "value": 125.06099700927735
+                },
+                {
+                    "value": 125.06099700927735
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_StonePyramidQuantity1",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_StonePyramidQuantity2",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_StonePyramidQuantity3",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 0.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_StonePyramidQuantity4",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_StonePyramidQuantity5",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_StonePyramidQuantity6",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                },
+                {
+                    "value": 0.0
+                }
+            ]
+        }
+    ],
+    "SelectDatabase": "_1_Pyramids_Pareto_Balancing_MaxMin_Successes"
+}

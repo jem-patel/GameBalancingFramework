@@ -1,0 +1,51 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+  <ui:Label text="Add Element" style="align-items: center;
+ justify-content: space-around;
+ height: 29px;
+ width: initial;
+ -unity-text-align: middle-center;
+ font-size: 14px;" />
+  <uie:ToolbarSearchField focusable="True" style="height: 15.5px;
+ width: 345.4px;" />
+  <ui:VisualElement>
+    <ui:Button name="SearchReturn" style="border-left-width: 0;
+ padding-right: 1px;
+ background-image: none;
+ -unity-background-image-tint-color: rgb(255, 255, 255);
+ border-top-left-radius: 0;
+ border-bottom-left-radius: 0;
+ border-top-right-radius: 0;
+ border-bottom-right-radius: 0;
+ padding-left: 1px;
+ margin-left: 1px;
+ margin-right: 1px;
+ opacity: 1;
+ border-right-width: 0;
+ border-top-width: 0;
+ border-bottom-width: 0;
+ height: 20px;">
+      <ui:Label text="Label" name="SearchIndicator" style="height: 20px;
+ position: absolute;
+ top: auto;
+ width: 354.2px;
+ left: -1.2px;" />
+      <ui:VisualElement name="ReturnIcon" style="position: absolute;
+ height: 20px;
+ width: 20px;
+ top: 0;
+ left: 0.4px;
+ background-image: resource(&apos;Icons/navigate_before&apos;);" />
+    </ui:Button>
+  </ui:VisualElement>
+  <ui:ListView focusable="True" name="SearchResults" item-height="20" style="height: 380.6667px;
+ width: 357px;
+ padding-left: 0;
+ padding-right: 0;
+ padding-top: 0;
+ padding-bottom: 0;
+ margin-left: 0;
+ margin-right: 0;
+ margin-top: 0;
+ margin-bottom: 20px;
+ -unity-text-align: middle-left;" />
+</ui:UXML>

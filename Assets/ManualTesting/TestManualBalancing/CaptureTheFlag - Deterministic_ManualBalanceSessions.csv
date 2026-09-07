@@ -1,0 +1,5 @@
+﻿SessionId,GameName,SceneName,ParticipantId,Attempt,StartedUtc,CompletedUtc,EnvironmentCount,ObjectivesMet,TotalObjectives,OverallScore,AllObjectivesMet
+"ef800cd9b4d245389a54a0e98a8450d5","CaptureTheFlag - Deterministic","CaptureTheFlag - Deterministic","P001",1,"2026-09-05T02:13:08.1247479Z","2026-09-05T02:14:02.7127338Z",5,2,6,0.7951,0
+"e1168c79879846729acc58069178d0a7","CaptureTheFlag - Deterministic","CaptureTheFlag - Deterministic","P001",2,"2026-09-05T02:14:29.5475729Z","2026-09-05T02:15:08.9321256Z",5,3,6,0.8323,0
+"b58af66d20194627b023a65e307d5864","CaptureTheFlag - Deterministic","CaptureTheFlag - Deterministic","P001",3,"2026-09-05T02:15:44.6503263Z","2026-09-05T02:16:37.4193482Z",5,0,6,0.8587,0
+"e1be71ef83904a39ae4aa47333b0539c","CaptureTheFlag - Deterministic","CaptureTheFlag - Deterministic","P001",4,"2026-09-05T02:19:18.3305874Z","2026-09-05T02:20:03.4259708Z",5,2,6,0.9952,1

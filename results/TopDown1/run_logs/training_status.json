@@ -1,0 +1,155 @@
+{
+    "TopDown": {
+        "checkpoints": [
+            {
+                "steps": 0,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-0.onnx",
+                "reward": null,
+                "creation_time": 1654122875.792854,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-0.pt"
+                ]
+            },
+            {
+                "steps": 8999994,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-8999994.onnx",
+                "reward": null,
+                "creation_time": 1654200871.3098125,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-8999994.pt"
+                ]
+            },
+            {
+                "steps": 9999989,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-9999989.onnx",
+                "reward": -2.759838645496676,
+                "creation_time": 1654209240.644423,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-9999989.pt"
+                ]
+            },
+            {
+                "steps": 10999955,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-10999955.onnx",
+                "reward": -2.3959777292278077,
+                "creation_time": 1654253696.894874,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-10999955.pt"
+                ]
+            },
+            {
+                "steps": 11999989,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-11999989.onnx",
+                "reward": -3.0152758128684143,
+                "creation_time": 1654260110.7737582,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-11999989.pt"
+                ]
+            },
+            {
+                "steps": 12999960,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-12999960.onnx",
+                "reward": -2.2816711905067915,
+                "creation_time": 1654266216.4963467,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-12999960.pt"
+                ]
+            },
+            {
+                "steps": 13999993,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-13999993.onnx",
+                "reward": -1.5981511140978613,
+                "creation_time": 1654272335.8403833,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-13999993.pt"
+                ]
+            },
+            {
+                "steps": 14999950,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-14999950.onnx",
+                "reward": -1.5914820968838674,
+                "creation_time": 1654278527.1103637,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-14999950.pt"
+                ]
+            },
+            {
+                "steps": 15999987,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-15999987.onnx",
+                "reward": -1.1391817737709393,
+                "creation_time": 1654284838.869238,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-15999987.pt"
+                ]
+            },
+            {
+                "steps": 16999941,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-16999941.onnx",
+                "reward": -1.727062433026731,
+                "creation_time": 1654291181.5219646,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-16999941.pt"
+                ]
+            },
+            {
+                "steps": 17999955,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-17999955.onnx",
+                "reward": -2.9516428105887913,
+                "creation_time": 1654297523.2658978,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-17999955.pt"
+                ]
+            },
+            {
+                "steps": 18999968,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-18999968.onnx",
+                "reward": -3.246729093914231,
+                "creation_time": 1654303775.104967,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-18999968.pt"
+                ]
+            },
+            {
+                "steps": 19999991,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-19999991.onnx",
+                "reward": -2.6421866047382356,
+                "creation_time": 1654310016.4862735,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-19999991.pt"
+                ]
+            },
+            {
+                "steps": 20999983,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-20999983.onnx",
+                "reward": -1.6823739273761347,
+                "creation_time": 1654316420.1700857,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-20999983.pt"
+                ]
+            },
+            {
+                "steps": 21195265,
+                "file_path": "results\\TopDown1\\TopDown\\TopDown-21195265.onnx",
+                "reward": -2.3123186181534776,
+                "creation_time": 1654317659.8141637,
+                "auxillary_file_paths": [
+                    "results\\TopDown1\\TopDown\\TopDown-21195265.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 21195265,
+            "file_path": "results\\TopDown1\\TopDown.onnx",
+            "reward": -2.3123186181534776,
+            "creation_time": 1654317659.8141637,
+            "auxillary_file_paths": [
+                "results\\TopDown1\\TopDown\\TopDown-21195265.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.27.0",
+        "torch_version": "1.11.0+cpu"
+    }
+}

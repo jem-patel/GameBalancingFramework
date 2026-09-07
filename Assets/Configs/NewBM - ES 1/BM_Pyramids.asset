@@ -1,0 +1,317 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8f8ef1fdc0974a70aa22fffb7a5410d, type: 3}
+  m_Name: BM_Pyramids
+  m_EditorClassIdentifier: 
+  balancerConfigurations:
+  - {fileID: 9026854598474933241}
+--- !u!114 &9026854598474933241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73e108e47a0094cd581b87f23a40ae15, type: 3}
+  m_Name: PyramidsConfig
+  m_EditorClassIdentifier: 
+  DatabaseName: _1_Pyramids_Pareto
+  DatabaseNameGenerated: _1_Pyramids_Pareto_Balancing_MaxMin
+  MaxGenerations: 1000
+  TestingMaxReruns: 100
+  MaxRunCount: 5
+  CompleteXSuccessfulRuns: 5
+  CustomTableName: 
+  OverrideTableName: 0
+  FrameworkMode: BALANCING
+  BalancingMode: Multi-Objective
+  MultiObjectiveMode: Scalarised
+  EvaluationScoreTolerance: 0.01
+  TestingMode: 
+  ignoreConcurrentRuns: 0
+  populationSize: 200
+  mutationRate: 0.2
+  elitism: 20
+  RepeatEntireTest: 10
+  GenerateXCandidates: 10
+  ConcurrentFailedCandidates: 5
+  MaxCandidates: 30
+  GeneratedParameterPrecison: 3
+  AutoRun: 1
+  MultiObjectiveEvaluationMethod: MaxMin (Maximise Minimise)
+  TestingAggregationMethods:
+  - MaxMin (Maximise Minimise)
+  - Arithmetic Mean (Simple Average)
+  softmaxFactor: 1
+  threshold: 0.5
+  allWatchVariableOptions: []
+  watchVariableOptions:
+  - m_AgentRunSpeed
+  - m_AgentRotationSpeed
+  - m_StonePyramidQuantity1
+  - m_StonePyramidQuantity2
+  - m_StonePyramidQuantity3
+  - m_StonePyramidQuantity4
+  - m_StonePyramidQuantity5
+  - m_StonePyramidQuantity6
+  - m_SuccessfulRuns
+  - m_LevelEndTime
+  - m_AverageCompletionTime
+  - m_AverageFindButtonTime
+  objectivesAllWatchVariableOptions: []
+  objectivesWatchVariableOptions:
+  - m_AgentRunSpeed
+  - m_AgentRotationSpeed
+  - m_StonePyramidQuantity1
+  - m_StonePyramidQuantity2
+  - m_StonePyramidQuantity3
+  - m_StonePyramidQuantity4
+  - m_StonePyramidQuantity5
+  - m_StonePyramidQuantity6
+  - m_SuccessfulRuns
+  - m_LevelEndTime
+  - m_AverageCompletionTime
+  - m_AverageFindButtonTime
+  _balancerConfigItemGroupData:
+  - script: {fileID: 11500000, guid: b8db44472779248d3be46895c4d562d5, type: 3}
+    scriptClassName: PyramidAgent, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    Title: PyramidAgent
+    DefaultMinBound: 0
+    DefaultMaxBound: 0
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_AgentRunSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 1
+      MaxBound: 10
+      CurrentValue: 2
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_AgentRotationSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 50
+      MaxBound: 200
+      CurrentValue: 200
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_StonePyramidQuantity1
+      dataType: INT
+      SQLType: Int
+      MinBound: 0
+      MaxBound: 3
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_StonePyramidQuantity2
+      dataType: INT
+      SQLType: Int
+      MinBound: 0
+      MaxBound: 3
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_StonePyramidQuantity3
+      dataType: INT
+      SQLType: Int
+      MinBound: 0
+      MaxBound: 3
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_StonePyramidQuantity4
+      dataType: INT
+      SQLType: Int
+      MinBound: 0
+      MaxBound: 3
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_StonePyramidQuantity5
+      dataType: INT
+      SQLType: Int
+      MinBound: 0
+      MaxBound: 3
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_StonePyramidQuantity6
+      dataType: INT
+      SQLType: Int
+      MinBound: 0
+      MaxBound: 3
+      CurrentValue: 1
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  _balancerConfigObjectiveItemGroupData:
+  - script: {fileID: 11500000, guid: b8db44472779248d3be46895c4d562d5, type: 3}
+    scriptClassName: PyramidAgent, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    balancerConfigObjectiveItemData:
+    - enabled: 1
+      permutationId: C
+      objectiveVariableName: m_AverageCompletionTime
+      maximisedMinimised: 0
+      lowerBound: 10
+      upperBound: 30
+      minBound: 0
+      maxBound: 60
+      weight: 0
+    - enabled: 1
+      permutationId: B
+      objectiveVariableName: m_AverageFindButtonTime
+      maximisedMinimised: 0
+      lowerBound: 5
+      upperBound: 15
+      minBound: 0
+      maxBound: 60
+      weight: 0
+    - enabled: 1
+      permutationId: S
+      objectiveVariableName: m_SuccessfulRuns
+      maximisedMinimised: 1
+      lowerBound: 2
+      upperBound: 20
+      minBound: 0
+      maxBound: 20
+      weight: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  totalConfigItems: 8
+  useWeights: 0
+  _balancerConfigTestingItem:
+  - enabled: 1
+    variable: m_AgentRunSpeed
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 4.038
+    - value: 4.038
+    - value: 4.038
+    - value: 4.038
+    - value: 2.138
+    - value: 4.266
+    - value: 4.266
+    - value: 4.266
+    - value: 4.266
+    - value: 4.266
+  - enabled: 1
+    variable: m_AgentRotationSpeed
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 158.587
+    - value: 158.587
+    - value: 158.587
+    - value: 158.587
+    - value: 136.727
+    - value: 136.727
+    - value: 103.639
+    - value: 125.061
+    - value: 125.061
+    - value: 125.061
+  - enabled: 1
+    variable: m_StonePyramidQuantity1
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 0
+    - value: 0
+    - value: 3
+    - value: 1
+    - value: 1
+    - value: 0
+    - value: 0
+    - value: 1
+    - value: 1
+    - value: 1
+  - enabled: 1
+    variable: m_StonePyramidQuantity2
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 3
+    - value: 3
+    - value: 1
+    - value: 1
+    - value: 0
+    - value: 0
+    - value: 0
+  - enabled: 1
+    variable: m_StonePyramidQuantity3
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 0
+    - value: 0
+    - value: 0
+    - value: 0
+    - value: 0
+    - value: 1
+    - value: 0
+  - enabled: 1
+    variable: m_StonePyramidQuantity4
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 3
+    - value: 3
+    - value: 3
+    - value: 1
+    - value: 1
+    - value: 3
+    - value: 3
+    - value: 3
+    - value: 0
+    - value: 0
+  - enabled: 1
+    variable: m_StonePyramidQuantity5
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 0
+    - value: 0
+    - value: 0
+    - value: 0
+    - value: 3
+    - value: 0
+    - value: 0
+    - value: 0
+    - value: 0
+    - value: 0
+  - enabled: 1
+    variable: m_StonePyramidQuantity6
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 0
+    - value: 0
+    - value: 0
+    - value: 3
+    - value: 3
+    - value: 3
+    - value: 2
+    - value: 0
+    - value: 0
+    - value: 0
+  SelectDatabase: _1_Pyramids_Pareto_Balancing_MaxMin_Successes

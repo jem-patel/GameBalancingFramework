@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/BalancingTool/Editor/Resources/BalancerConfigItemGroup.uss?fileID=7433441132597879392&amp;guid=398be966b6ce63f4f9e2bb24941cd195&amp;type=3#BalancerConfigItemGroup" />
+    <ui:VisualElement name="Screen" class="container" style="height: 100%; width: 100%;">
+        <ui:ScrollView style="height: auto; width: auto; flex-direction: column; margin-left: 1px; margin-right: 1px;">
+            <ui:VisualElement name="Group" style="height: auto; width: auto; flex-direction: column; align-items: flex-start; align-self: stretch;">
+                <ui:VisualElement style="flex-direction: row-reverse; align-items: center; justify-content: flex-start; align-self: auto; height: 44px;">
+                    <ui:Button text="Delete" display-tooltip-when-elided="true" name="DeleteButton" style="width: 55px; white-space: nowrap; -unity-text-align: middle-center; height: 19px;" />
+                    <ui:TextField picking-mode="Ignore" value="Title" text="Title" name="GroupTitle" style="width: 286px; display: flex; margin-left: 1px; margin-right: 1px; height: auto;" />
+                    <ui:Label display-tooltip-when-elided="true" name="ID" style="justify-content: center; -unity-text-align: middle-center;" />
+                </ui:VisualElement>
+                <uie:ObjectField name="configScript" label="Config Script" allow-scene-objects="false" style="max-width: none; width: 347px; max-height: none; align-items: center; justify-content: flex-start; align-self: auto; flex-direction: row;" />
+                <ui:VisualElement style="flex-direction: column; height: 50px; width: 437px;">
+                    <ui:FloatField label="DefaultMinBound" value="-100" name="DefaultMinBound" style="max-width: 200px; min-width: 200px;" />
+                    <ui:FloatField label="DefaultMaxBound" value="100" name="DefaultMaxBound" style="max-width: 200px; min-width: 200px;" />
+                </ui:VisualElement>
+                <ui:Label tabindex="-1" text="               Control Variable                                Type                      SQLType              Min         Max" display-tooltip-when-elided="true" style="height: auto; width: 562px; color: rgb(0, 0, 0); -unity-font-style: bold; margin-top: 10px;" />
+                <ui:ListView name="GroupArea" style="min-height: auto; max-height: none; width: 549px; height: auto;" />
+                <ui:VisualElement style="height: 40px; width: 100%; flex-direction: row-reverse; align-items: stretch;">
+                    <ui:Button text="Add Item" display-tooltip-when-elided="true" name="AddItem" style="width: 80px; white-space: nowrap; -unity-text-align: middle-center; height: 19px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

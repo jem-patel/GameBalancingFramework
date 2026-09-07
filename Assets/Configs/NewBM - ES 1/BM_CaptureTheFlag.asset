@@ -1,0 +1,346 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8f8ef1fdc0974a70aa22fffb7a5410d, type: 3}
+  m_Name: BM_CaptureTheFlag
+  m_EditorClassIdentifier: 
+  balancerConfigurations:
+  - {fileID: 2201785175739477553}
+--- !u!114 &2201785175739477553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73e108e47a0094cd581b87f23a40ae15, type: 3}
+  m_Name: CaptureTheFlagConfig
+  m_EditorClassIdentifier: 
+  DatabaseName: _1_CaptureTheFlag_X_
+  DatabaseNameGenerated: _1_CaptureTheFlag_X_Testing_Arithmetic
+  MaxGenerations: 1000
+  TestingMaxReruns: 100
+  MaxRunCount: 5
+  CompleteXSuccessfulRuns: 5
+  CustomTableName: Testing
+  OverrideTableName: 0
+  FrameworkMode: TESTING
+  BalancingMode: Multi-Objective
+  MultiObjectiveMode: Scalarised
+  EvaluationScoreTolerance: 0.01
+  TestingMode: 
+  ignoreConcurrentRuns: 0
+  populationSize: 200
+  mutationRate: 0.2
+  elitism: 20
+  RepeatEntireTest: 10
+  GenerateXCandidates: 10
+  ConcurrentFailedCandidates: 5
+  MaxCandidates: 30
+  GeneratedParameterPrecison: 3
+  AutoRun: 1
+  MultiObjectiveEvaluationMethod: MaxMin (Maximise Minimise)
+  TestingAggregationMethods:
+  - Arithmetic Mean (Simple Average)
+  - MaxMin (Maximise Minimise)
+  softmaxFactor: 1
+  threshold: 0.5
+  allWatchVariableOptions: []
+  watchVariableOptions:
+  - m_ShootingRate
+  - m_ThrowForce
+  objectivesAllWatchVariableOptions: []
+  objectivesWatchVariableOptions:
+  - m_BallSpawnRadius
+  - m_NumberOfBallsToSpawn
+  - m_MaxNumberOfBallsToSpawn
+  - m_PlayerMaxHitPoints
+  - m_PupleStuns
+  - m_BlueStuns
+  - m_TotalStuns
+  - m_PurpleBallsThrown
+  - m_BlueBallsThrown
+  - m_TotalBallsThrown
+  - m_TimeToCapturePurpleFlag
+  - m_TimeToCaptureBlueFlag
+  - m_LevelEndTime
+  _balancerConfigItemGroupData:
+  - script: {fileID: 11500000, guid: e4e6866f79a244638b13a98771252105, type: 3}
+    scriptClassName: DodgeBallGameController, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    Title: DodgeballGameController
+    DefaultMinBound: 0
+    DefaultMaxBound: 0
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_BallSpawnRadius
+      dataType: INT
+      SQLType: Int
+      MinBound: 2
+      MaxBound: 6
+      CurrentValue: 3
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_NumberOfBallsToSpawn
+      dataType: INT
+      SQLType: Int
+      MinBound: 4
+      MaxBound: 10
+      CurrentValue: 7
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_PlayerMaxHitPoints
+      dataType: INT
+      SQLType: Int
+      MinBound: 3
+      MaxBound: 7
+      CurrentValue: 5
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  - script: {fileID: 11500000, guid: 9b99d81144ad24d58ae2783dbdfa24a8, type: 3}
+    scriptClassName: DodgeBallAgent, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    Title: DodgeballAgent
+    DefaultMinBound: 0
+    DefaultMaxBound: 0
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_MaxBallsToPickup
+      dataType: INT
+      SQLType: Int
+      MinBound: 2
+      MaxBound: 4
+      CurrentValue: 4
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  - script: {fileID: 11500000, guid: 0b86732e5cf714ed6ba8b18dd80f458c, type: 3}
+    scriptClassName: MLAgents.AgentCubeMovement, Assembly-CSharp, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    Title: AgentCubeMovement
+    DefaultMinBound: 0
+    DefaultMaxBound: 0
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_AgentRunSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 5
+      MaxBound: 15
+      CurrentValue: 5
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  - script: {fileID: 11500000, guid: f2a20e9294a914ecb8d7b078fc054398, type: 3}
+    scriptClassName: ThrowBall, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    Title: Throwball
+    DefaultMinBound: 0
+    DefaultMaxBound: 0
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_ShootingRate
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 1
+      MaxBound: 10
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_ThrowForce
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 1
+      MaxBound: 5
+      CurrentValue: 2
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  _balancerConfigObjectiveItemGroupData:
+  - script: {fileID: 11500000, guid: e4e6866f79a244638b13a98771252105, type: 3}
+    scriptClassName: DodgeBallGameController, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    balancerConfigObjectiveItemData:
+    - enabled: 1
+      permutationId: P
+      objectiveVariableName: m_PurpleBallsThrown
+      maximisedMinimised: 1
+      lowerBound: 20
+      upperBound: 100
+      minBound: 0
+      maxBound: 100
+      weight: 0
+    - enabled: 1
+      permutationId: B
+      objectiveVariableName: m_BlueBallsThrown
+      maximisedMinimised: 1
+      lowerBound: 20
+      upperBound: 100
+      minBound: 0
+      maxBound: 100
+      weight: 0
+    - enabled: 1
+      permutationId: T
+      objectiveVariableName: m_TotalBallsThrown
+      maximisedMinimised: 1
+      lowerBound: 40
+      upperBound: 100
+      minBound: 0
+      maxBound: 100
+      weight: 0
+    - enabled: 1
+      permutationId: U
+      objectiveVariableName: m_TimeToCapturePurpleFlag
+      maximisedMinimised: 0
+      lowerBound: 7
+      upperBound: 20
+      minBound: 0
+      maxBound: 1000
+      weight: 0
+    - enabled: 1
+      permutationId: F
+      objectiveVariableName: m_TimeToCaptureBlueFlag
+      maximisedMinimised: 0
+      lowerBound: 7
+      upperBound: 20
+      minBound: 0
+      maxBound: 1000
+      weight: 0
+    - enabled: 1
+      permutationId: E
+      objectiveVariableName: m_LevelEndTime
+      maximisedMinimised: 0
+      lowerBound: 15
+      upperBound: 30
+      minBound: 0
+      maxBound: 1000
+      weight: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  totalConfigItems: 7
+  useWeights: 0
+  _balancerConfigTestingItem:
+  - enabled: 1
+    variable: m_BallSpawnRadius
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 5
+    - value: 2
+    - value: 3
+    - value: 5
+    - value: 5
+    - value: 5
+    - value: 4
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 3
+  - enabled: 1
+    variable: m_NumberOfBallsToSpawn
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 8
+    - value: 8
+    - value: 8
+    - value: 8
+    - value: 7
+    - value: 7
+    - value: 7
+    - value: 5
+    - value: 5
+    - value: 5
+    - value: 10
+  - enabled: 1
+    variable: m_PlayerMaxHitPoints
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 3
+    - value: 3
+    - value: 3
+    - value: 3
+    - value: 6
+    - value: 3
+    - value: 4
+    - value: 4
+    - value: 4
+    - value: 7
+    - value: 7
+  - enabled: 1
+    variable: m_MaxBallsToPickup
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 4
+    - value: 3
+    - value: 3
+    - value: 2
+    - value: 4
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 4
+    - value: 4
+    - value: 4
+  - enabled: 1
+    variable: m_AgentRunSpeed
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 9.105
+    - value: 8.904
+    - value: 8.904
+    - value: 6
+    - value: 10.853
+    - value: 6.257
+    - value: 7.229
+    - value: 8.527
+    - value: 8.527
+    - value: 11.949
+    - value: 11.949
+  - enabled: 1
+    variable: m_ShootingRate
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 5.162
+    - value: 5.162
+    - value: 5.162
+    - value: 2.945
+    - value: 4.565
+    - value: 3.534
+    - value: 3.534
+    - value: 2.695
+    - value: 1.116
+    - value: 1.116
+    - value: 6.659
+  - enabled: 1
+    variable: m_ThrowForce
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 4.639
+    - value: 3.897
+    - value: 4.535
+    - value: 2.993
+    - value: 1.66
+    - value: 4.46
+    - value: 4.084
+    - value: 1.914
+    - value: 4.211
+    - value: 1.606
+    - value: 1.606
+  SelectDatabase: _1_CaptureTheFlag_Pareto_Balancing_MaxMin

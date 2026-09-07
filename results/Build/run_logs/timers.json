@@ -1,0 +1,42 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1650855891",
+        "python_version": "3.9.0 (tags/v3.9.0:9cf6752, Oct  5 2020, 15:34:40) [MSC v.1927 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Users\\jem.patel\\AppData\\Local\\Programs\\Python\\Python39\\Scripts\\mlagents-learn config/TopDown.yaml --run-id=Build --num-envs=1 --env=Build --no-graphics",
+        "mlagents_version": "0.27.0",
+        "mlagents_envs_version": "0.27.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "1.11.0+cpu",
+        "numpy_version": "1.21.0",
+        "end_time_seconds": "1650855952"
+    },
+    "total": 61.2475089,
+    "count": 1,
+    "self": 0.006223900000001947,
+    "children": {
+        "run_training.setup": {
+            "total": 0.10050540000000008,
+            "count": 1,
+            "self": 0.10050540000000008
+        },
+        "TrainerController.start_learning": {
+            "total": 61.140779599999995,
+            "count": 1,
+            "self": 9.819999999649554e-05,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 61.140664,
+                    "count": 1,
+                    "self": 61.140664
+                },
+                "TrainerController._save_models": {
+                    "total": 1.7399999997280702e-05,
+                    "count": 1,
+                    "self": 1.7399999997280702e-05
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,59 @@
+.database-window {
+    flex-grow: 1;
+    padding: 10px;
+}
+
+.database-title {
+    -unity-font-style: bold;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.database-toolbar {
+    flex-direction: row;
+    align-items: flex-end;
+    margin-bottom: 6px;
+}
+
+.database-search {
+    flex-grow: 1;
+    margin-right: 6px;
+}
+
+.database-refresh {
+    min-width: 72px;
+}
+
+.database-status {
+    margin-bottom: 6px;
+    opacity: 0.75;
+}
+
+.database-list {
+    flex-grow: 1;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-left-color: rgba(128, 128, 128, 0.45);
+    border-right-color: rgba(128, 128, 128, 0.45);
+    border-top-color: rgba(128, 128, 128, 0.45);
+    border-bottom-color: rgba(128, 128, 128, 0.45);
+    padding: 4px;
+}
+
+.database-entry {
+    -unity-text-align: middle-left;
+    margin-bottom: 2px;
+    min-height: 24px;
+}
+
+.database-entry--selected {
+    -unity-font-style: bold;
+}
+
+.database-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 8px;
+}

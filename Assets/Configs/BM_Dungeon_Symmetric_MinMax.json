@@ -1,0 +1,596 @@
+{
+    "DatabaseName": "_4_DungeonEscape_Symmetric",
+    "DatabaseNameGenerated": "_4_DungeonEscape_Symmetric_MaxMin",
+    "MaxGenerations": 1000,
+    "TestingMaxReruns": 100,
+    "MaxRunCount": 5,
+    "CompleteXSuccessfulRuns": 5,
+    "CustomTableName": "Balancing",
+    "OverrideTableName": true,
+    "FrameworkMode": "BALANCING",
+    "BalancingMode": "Multi-Objective",
+    "EvaluationScoreTolerance": 0.009999999776482582,
+    "TestingMode": "NONE",
+    "ignoreConcurrentRuns": false,
+    "populationSize": 200,
+    "mutationRate": 0.20000000298023225,
+    "elitism": 50,
+    "RepeatEntireTest": 10,
+    "GenerateXCandidates": 10,
+    "ConcurrentFailedCandidates": 5,
+    "MaxCandidates": 30,
+    "GeneratedParameterPrecison": 3,
+    "AutoRun": true,
+    "MultiObjectiveEvaluationMethod": "MaxMin (Maximise Minimise)",
+    "softmaxFactor": 1.0,
+    "threshold": 0.5,
+    "allWatchVariableOptions": [],
+    "watchVariableOptions": [
+        "m_DragonRunSpeed",
+        "m_DragonRotationSpeed"
+    ],
+    "objectiveAllWatchVariableOptions": [],
+    "objectiveWatchVariableOptions": [
+        "m_LevelEndTime",
+        "m_ActiveDragons",
+        "m_ActiveAgents",
+        "m_RemainingDragons",
+        "m_RemainingAgents"
+    ],
+    "_balancerConfigItemGroupData": [
+        {
+            "script": {
+                "instanceID": 19828
+            },
+            "scriptClassName": "DungeonEscapeEnvController, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "DungeonEscapeEnvController",
+            "DefaultMinBound": 1.0,
+            "DefaultMaxBound": 3.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_ActiveDragons",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 1.0,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 1.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_ActiveAgents",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 2.0,
+                    "MaxBound": 5.0,
+                    "CurrentValue": 3.0,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        },
+        {
+            "script": {
+                "instanceID": 19620
+            },
+            "scriptClassName": "PushBlockSettings, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "PushBlockSettings",
+            "DefaultMinBound": 0.10000000149011612,
+            "DefaultMaxBound": 15.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_AgentRunSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 1.0,
+                    "MaxBound": 15.0,
+                    "CurrentValue": 11.571999549865723,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_AgentRotationSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 1.0,
+                    "MaxBound": 30.0,
+                    "CurrentValue": 29.51799964904785,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        },
+        {
+            "script": {
+                "instanceID": 18056
+            },
+            "scriptClassName": "SimpleNPC, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "SimpleNPC",
+            "DefaultMinBound": 1.0,
+            "DefaultMaxBound": 30.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_DragonRunSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 1.0,
+                    "MaxBound": 10.0,
+                    "CurrentValue": 5.11899995803833,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_DragonRotationSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 1.0,
+                    "MaxBound": 30.0,
+                    "CurrentValue": 4.63700008392334,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "_balancerConfigObjectiveItemGroupData": [
+        {
+            "script": {
+                "instanceID": 19828
+            },
+            "scriptClassName": "DungeonEscapeEnvController, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "balancerConfigObjectiveItemData": [
+                {
+                    "enabled": true,
+                    "objectiveVariableName": "m_LevelEndTime",
+                    "maximisedMinimised": false,
+                    "lowerBound": 4.0,
+                    "upperBound": 6.0,
+                    "minBound": 0.0,
+                    "maxBound": 15.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "objectiveVariableName": "m_RemainingDragons",
+                    "maximisedMinimised": false,
+                    "lowerBound": 0.0,
+                    "upperBound": 1.0,
+                    "minBound": 0.0,
+                    "maxBound": 3.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "objectiveVariableName": "m_RemainingAgents",
+                    "maximisedMinimised": true,
+                    "lowerBound": 2.0,
+                    "upperBound": 5.0,
+                    "minBound": 0.0,
+                    "maxBound": 5.0,
+                    "weight": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "totalConfigItems": 12,
+    "useWeights": false,
+    "_balancerConfigTestingItem": [
+        {
+            "enabled": true,
+            "variable": "m_ActiveDragons",
+            "value": 2.3510260581970217,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_ActiveAgents",
+            "value": 17.143856048583986,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_AgentRunSpeed",
+            "value": 7.600561141967773,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 1.390150785446167
+                },
+                {
+                    "value": 3.079713821411133
+                },
+                {
+                    "value": 3.1530113220214845
+                },
+                {
+                    "value": 1.2491629123687745
+                },
+                {
+                    "value": 1.8246383666992188
+                },
+                {
+                    "value": 1.8464462757110596
+                },
+                {
+                    "value": 1.561730146408081
+                },
+                {
+                    "value": 3.3697290420532228
+                },
+                {
+                    "value": 1.3601884841918946
+                },
+                {
+                    "value": 2.836050033569336
+                },
+                {
+                    "value": 1.9340918064117432
+                },
+                {
+                    "value": 3.934586524963379
+                },
+                {
+                    "value": 2.160845994949341
+                },
+                {
+                    "value": 3.275728225708008
+                },
+                {
+                    "value": 2.503108501434326
+                },
+                {
+                    "value": 1.327287197113037
+                },
+                {
+                    "value": 1.3182449340820313
+                },
+                {
+                    "value": 2.630774974822998
+                },
+                {
+                    "value": 2.547340154647827
+                },
+                {
+                    "value": 1.390641450881958
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_AgentRotationSpeed",
+            "value": 24.375150680541993,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 27.45323371887207
+                },
+                {
+                    "value": 19.228076934814454
+                },
+                {
+                    "value": 20.27802276611328
+                },
+                {
+                    "value": 20.096302032470704
+                },
+                {
+                    "value": 1.8554068803787232
+                },
+                {
+                    "value": 27.70117950439453
+                },
+                {
+                    "value": 9.940736770629883
+                },
+                {
+                    "value": 22.499784469604493
+                },
+                {
+                    "value": 7.1615447998046879
+                },
+                {
+                    "value": 25.77766990661621
+                },
+                {
+                    "value": 12.70081901550293
+                },
+                {
+                    "value": 12.331124305725098
+                },
+                {
+                    "value": 18.785972595214845
+                },
+                {
+                    "value": 27.105493545532228
+                },
+                {
+                    "value": 28.67169952392578
+                },
+                {
+                    "value": 11.581735610961914
+                },
+                {
+                    "value": 20.478919982910158
+                },
+                {
+                    "value": 11.296236991882325
+                },
+                {
+                    "value": 19.33185386657715
+                },
+                {
+                    "value": 19.190261840820314
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_DragonRunSpeed",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 7.5466508865356449
+                },
+                {
+                    "value": 9.361486434936524
+                },
+                {
+                    "value": 5.707376003265381
+                },
+                {
+                    "value": 5.197470188140869
+                },
+                {
+                    "value": 1.3084293603897095
+                },
+                {
+                    "value": 6.149860382080078
+                },
+                {
+                    "value": 3.4480667114257814
+                },
+                {
+                    "value": 6.395866870880127
+                },
+                {
+                    "value": 2.3846871852874758
+                },
+                {
+                    "value": 5.820675849914551
+                },
+                {
+                    "value": 6.328909397125244
+                },
+                {
+                    "value": 4.627689361572266
+                },
+                {
+                    "value": 6.0683512687683109
+                },
+                {
+                    "value": 8.524949073791504
+                },
+                {
+                    "value": 8.477933883666993
+                },
+                {
+                    "value": 5.787534713745117
+                },
+                {
+                    "value": 2.012050151824951
+                },
+                {
+                    "value": 4.091791152954102
+                },
+                {
+                    "value": 7.5063300132751469
+                },
+                {
+                    "value": 2.298762083053589
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_DragonRotationSpeed",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 2.0684072971343996
+                },
+                {
+                    "value": 28.22899627685547
+                },
+                {
+                    "value": 6.02701473236084
+                },
+                {
+                    "value": 9.254532814025879
+                },
+                {
+                    "value": 28.81935691833496
+                },
+                {
+                    "value": 29.63377571105957
+                },
+                {
+                    "value": 14.392480850219727
+                },
+                {
+                    "value": 2.734663963317871
+                },
+                {
+                    "value": 9.758956909179688
+                },
+                {
+                    "value": 1.8952254056930543
+                },
+                {
+                    "value": 24.24725914001465
+                },
+                {
+                    "value": 2.127077102661133
+                },
+                {
+                    "value": 20.830074310302736
+                },
+                {
+                    "value": 4.698600769042969
+                },
+                {
+                    "value": 18.759790420532228
+                },
+                {
+                    "value": 12.772789001464844
+                },
+                {
+                    "value": 6.225156784057617
+                },
+                {
+                    "value": 25.858259201049806
+                },
+                {
+                    "value": 9.171895027160645
+                },
+                {
+                    "value": 23.150760650634767
+                }
+            ]
+        }
+    ],
+    "SelectDatabase": "B_Dungeon_Symmetric"
+}

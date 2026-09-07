@@ -1,0 +1,252 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8f8ef1fdc0974a70aa22fffb7a5410d, type: 3}
+  m_Name: BM_Match3
+  m_EditorClassIdentifier: 
+  balancerConfigurations:
+  - {fileID: 8859966123756570376}
+--- !u!114 &8859966123756570376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73e108e47a0094cd581b87f23a40ae15, type: 3}
+  m_Name: Match3Config
+  m_EditorClassIdentifier: 
+  DatabaseName: _1_Match3_Pareto
+  DatabaseNameGenerated: _1_Match3_Pareto_Balancing_MaxMin
+  MaxGenerations: 1000
+  TestingMaxReruns: 100
+  MaxRunCount: 5
+  CompleteXSuccessfulRuns: 5
+  CustomTableName: Testing
+  OverrideTableName: 0
+  FrameworkMode: BALANCING
+  BalancingMode: Multi-Objective
+  MultiObjectiveMode: Scalarised
+  EvaluationScoreTolerance: 0.01
+  TestingMode: 
+  ignoreConcurrentRuns: 0
+  populationSize: 200
+  mutationRate: 0.2
+  elitism: 20
+  RepeatEntireTest: 10
+  GenerateXCandidates: 10
+  ConcurrentFailedCandidates: 5
+  MaxCandidates: 30
+  GeneratedParameterPrecison: 3
+  AutoRun: 1
+  MultiObjectiveEvaluationMethod: MaxMin (Maximise Minimise)
+  TestingAggregationMethods:
+  - MaxMin (Maximise Minimise)
+  - Arithmetic Mean (Simple Average)
+  softmaxFactor: 1
+  threshold: 0.5
+  allWatchVariableOptions: []
+  watchVariableOptions:
+  - MinRows
+  - MaxRows
+  - m_BoardRows
+  - MinColumns
+  - MaxColumns
+  - m_BoardColumns
+  - NumCellTypes
+  - m_BasicCellPoints
+  - m_SpecialCell1Points
+  - m_SpecialCell2Points
+  objectivesAllWatchVariableOptions: []
+  objectivesWatchVariableOptions:
+  - m_MovesMade
+  - m_SuccessfulRuns
+  - m_TotalMoves
+  - m_TotalPoints
+  - m_TotalBasicCellPoints
+  - m_TotalSpecialCell1Points
+  - m_TotalSpecialCell2Points
+  - m_TotalRefreshBoard
+  - m_AverageBetweenMovesTime
+  _balancerConfigItemGroupData:
+  - script: {fileID: 11500000, guid: 6d852a063770348b68caa91b8e7642a5, type: 3}
+    scriptClassName: Unity.MLAgentsExamples.Match3Board, Assembly-CSharp, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    Title: Match3Board
+    DefaultMinBound: 0
+    DefaultMaxBound: 0
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_BoardRows
+      dataType: INT
+      SQLType: Int
+      MinBound: 6
+      MaxBound: 9
+      CurrentValue: 9
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_BoardColumns
+      dataType: INT
+      SQLType: Int
+      MinBound: 6
+      MaxBound: 8
+      CurrentValue: 8
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_BasicCellPoints
+      dataType: INT
+      SQLType: Int
+      MinBound: 1
+      MaxBound: 2
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_SpecialCell1Points
+      dataType: INT
+      SQLType: Int
+      MinBound: 2
+      MaxBound: 3
+      CurrentValue: 2
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_SpecialCell2Points
+      dataType: INT
+      SQLType: Int
+      MinBound: 2
+      MaxBound: 4
+      CurrentValue: 3
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  _balancerConfigObjectiveItemGroupData:
+  - script: {fileID: 11500000, guid: d982f0cd92214bd2b689be838fa40c44, type: 3}
+    scriptClassName: Unity.MLAgentsExamples.Match3Agent, Assembly-CSharp, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    balancerConfigObjectiveItemData:
+    - enabled: 1
+      permutationId: M
+      objectiveVariableName: m_TotalMoves
+      maximisedMinimised: 1
+      lowerBound: 15
+      upperBound: 60
+      minBound: 0
+      maxBound: 60
+      weight: 0
+    - enabled: 1
+      permutationId: P
+      objectiveVariableName: m_TotalPoints
+      maximisedMinimised: 0
+      lowerBound: 130
+      upperBound: 150
+      minBound: 0
+      maxBound: 200
+      weight: 0
+    - enabled: 1
+      permutationId: B
+      objectiveVariableName: m_TotalRefreshBoard
+      maximisedMinimised: 0
+      lowerBound: 0
+      upperBound: 25
+      minBound: 0
+      maxBound: 60
+      weight: 0
+    - enabled: 1
+      permutationId: T
+      objectiveVariableName: m_AverageBetweenMovesTime
+      maximisedMinimised: 0
+      lowerBound: 1.5
+      upperBound: 2
+      minBound: 0
+      maxBound: 60
+      weight: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  totalConfigItems: 5
+  useWeights: 0
+  _balancerConfigTestingItem:
+  - enabled: 1
+    variable: m_BoardRows
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 6
+    - value: 9
+    - value: 9
+    - value: 7
+    - value: 7
+    - value: 7
+    - value: 7
+    - value: 8
+    - value: 8
+    - value: 7
+  - enabled: 1
+    variable: m_BoardColumns
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 8
+    - value: 8
+    - value: 8
+    - value: 8
+    - value: 8
+    - value: 8
+    - value: 8
+    - value: 6
+    - value: 6
+    - value: 6
+  - enabled: 1
+    variable: m_BasicCellPoints
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+  - enabled: 1
+    variable: m_SpecialCell1Points
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+  - enabled: 1
+    variable: m_SpecialCell2Points
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+    - value: 2
+  SelectDatabase: _1_Match3_Pareto_Balancing_MaxMin_Successes

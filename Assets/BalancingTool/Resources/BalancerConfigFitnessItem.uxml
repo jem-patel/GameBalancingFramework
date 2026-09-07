@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Item" style="flex-direction: row; width: auto; justify-content: space-around; overflow: hidden; position: relative; height: 35px; align-self: flex-start; align-items: center;">
+        <ui:Toggle name="enabled" value="true" style="justify-content: center; height: 20px; width: 20px; margin-right: 2px;" />
+        <ui:TextField name="PermutationId" tooltip="One-character objective code used to build permutation database names, e.g. T, A, D." max-length="1" style="height: 21px; width: 18px; margin-left: -3px; margin-right: 8px;" />
+        <ui:DropdownField index="-1" choices="System.Collections.Generic.List`1[System.String]" name="variable" tooltip="Variable" style="width: 188px; min-width: 156px; justify-content: flex-start; align-self: auto; max-width: 300px; align-items: stretch; height: 20px; margin-left: -6px; padding-left: 0;" />
+        <ui:DropdownField index="-1" choices="Maximised, Minimised" name="MinMax" focusable="true" style="width: 88px; height: 20px; display: flex;" />
+        <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); height: 35px; flex-direction: row; align-items: center;">
+            <ui:FloatField value="0" name="TargetValue" hide-placeholder-on-focus="false" style="width: 50px; height: 20px; flex-direction: column;" />
+            <ui:FloatField value="0" name="AbsoluteMax" hide-placeholder-on-focus="false" style="width: 50px; height: 20px;" />
+            <ui:Label tabindex="-1" text="|" display-tooltip-when-elided="true" style="-unity-text-align: middle-center; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 4px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; font-size: 20px; height: 32px; white-space: nowrap; text-overflow: clip;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bounds" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); height: 35px; flex-direction: row; align-items: center;">
+            <ui:FloatField value="0" name="LowerBound" hide-placeholder-on-focus="false" style="width: 50px; height: 20px; margin-left: 2px;" />
+            <ui:FloatField value="0" name="UpperBound" hide-placeholder-on-focus="false" readonly="false" style="width: 50px; flex-direction: row; height: 20px;" />
+        </ui:VisualElement>
+        <ui:FloatField value="0" name="Weight" hide-placeholder-on-focus="true" placeholder-text="Weight" style="width: 50px; display: none;" />
+        <ui:Button text="Delete" display-tooltip-when-elided="true" name="DeleteButton" style="width: 55px; height: 20px;" />
+    </ui:VisualElement>
+</ui:UXML>

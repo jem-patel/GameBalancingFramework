@@ -1,0 +1,101 @@
+{
+    "TopDown": {
+        "checkpoints": [
+            {
+                "steps": 999986,
+                "file_path": "results\\TopDown2\\TopDown\\TopDown-999986.onnx",
+                "reward": -1.625,
+                "creation_time": 1651201062.5743735,
+                "auxillary_file_paths": [
+                    "results\\TopDown2\\TopDown\\TopDown-999986.pt"
+                ]
+            },
+            {
+                "steps": 1999983,
+                "file_path": "results\\TopDown2\\TopDown\\TopDown-1999983.onnx",
+                "reward": null,
+                "creation_time": 1651206209.1112528,
+                "auxillary_file_paths": [
+                    "results\\TopDown2\\TopDown\\TopDown-1999983.pt"
+                ]
+            },
+            {
+                "steps": 2999949,
+                "file_path": "results\\TopDown2\\TopDown\\TopDown-2999949.onnx",
+                "reward": -0.4125,
+                "creation_time": 1651211275.7611554,
+                "auxillary_file_paths": [
+                    "results\\TopDown2\\TopDown\\TopDown-2999949.pt"
+                ]
+            },
+            {
+                "steps": 3999944,
+                "file_path": "results\\TopDown2\\TopDown\\TopDown-3999944.onnx",
+                "reward": -0.2641509433962264,
+                "creation_time": 1651216397.2843387,
+                "auxillary_file_paths": [
+                    "results\\TopDown2\\TopDown\\TopDown-3999944.pt"
+                ]
+            },
+            {
+                "steps": 4999954,
+                "file_path": "results\\TopDown2\\TopDown\\TopDown-4999954.onnx",
+                "reward": -0.2830188679245283,
+                "creation_time": 1651221995.6631885,
+                "auxillary_file_paths": [
+                    "results\\TopDown2\\TopDown\\TopDown-4999954.pt"
+                ]
+            },
+            {
+                "steps": 5999969,
+                "file_path": "results\\TopDown2\\TopDown\\TopDown-5999969.onnx",
+                "reward": -1.0476190476190477,
+                "creation_time": 1651227564.3354404,
+                "auxillary_file_paths": [
+                    "results\\TopDown2\\TopDown\\TopDown-5999969.pt"
+                ]
+            },
+            {
+                "steps": 6999984,
+                "file_path": "results\\TopDown2\\TopDown\\TopDown-6999984.onnx",
+                "reward": -0.2894736842105263,
+                "creation_time": 1651234599.9854186,
+                "auxillary_file_paths": [
+                    "results\\TopDown2\\TopDown\\TopDown-6999984.pt"
+                ]
+            },
+            {
+                "steps": 7999996,
+                "file_path": "results\\TopDown2\\TopDown\\TopDown-7999996.onnx",
+                "reward": 0.5,
+                "creation_time": 1651242929.0914955,
+                "auxillary_file_paths": [
+                    "results\\TopDown2\\TopDown\\TopDown-7999996.pt"
+                ]
+            },
+            {
+                "steps": 8480102,
+                "file_path": "results\\TopDown2\\TopDown\\TopDown-8480102.onnx",
+                "reward": -0.2,
+                "creation_time": 1651246548.3789403,
+                "auxillary_file_paths": [
+                    "results\\TopDown2\\TopDown\\TopDown-8480102.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 8480102,
+            "file_path": "results\\TopDown2\\TopDown.onnx",
+            "reward": -0.2,
+            "creation_time": 1651246548.3789403,
+            "auxillary_file_paths": [
+                "results\\TopDown2\\TopDown\\TopDown-8480102.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.27.0",
+        "torch_version": "1.11.0+cpu"
+    }
+}

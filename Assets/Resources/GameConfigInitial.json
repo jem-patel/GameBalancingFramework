@@ -1,0 +1,56 @@
+[
+  {
+    "CategoryName": "Configs",
+    "Variables": [
+      {
+        "Name": "BallSpawnRadius",
+        "Value": 0.0
+      },
+      {
+        "Name": "NumberOfBallsToSpawn",
+        "Value": 0.0
+      },
+      {
+        "Name": "PlayerMaxHitPoints",
+        "Value": 0.0
+      },
+      {
+        "Name": "agentRunSpeed",
+        "Value": 0.0
+      },
+      {
+        "Name": "DepletionRate",
+        "Value": 0.0
+      },
+      {
+        "Name": "DamagePerHit",
+        "Value": 0.0
+      },
+      {
+        "Name": "maxBallsToPickup",
+        "Value": 0.0
+      }
+    ]
+  },
+  {
+    "CategoryName": "Fitness",
+    "Variables": [
+      {
+        "Name": "PupleStuns",
+        "Value": 0.0
+      },
+      {
+        "Name": "BlueStuns",
+        "Value": 0.0
+      },
+      {
+        "Name": "TotalStuns",
+        "Value": 0.0
+      },
+      {
+        "Name": "elapsedTime",
+        "Value": 0.0
+      }
+    ]
+  }
+]

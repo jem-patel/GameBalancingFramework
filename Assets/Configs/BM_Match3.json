@@ -1,0 +1,373 @@
+{
+    "DatabaseName": "_1_Match3_Pareto",
+    "DatabaseNameGenerated": "_1_Match3_Pareto_Balancing_MaxMin",
+    "MaxGenerations": 1000,
+    "TestingMaxReruns": 100,
+    "MaxRunCount": 5,
+    "CompleteXSuccessfulRuns": 5,
+    "CustomTableName": "Testing",
+    "OverrideTableName": false,
+    "FrameworkMode": "BALANCING",
+    "BalancingMode": "Multi-Objective",
+    "MultiObjectiveMode": "Scalarised",
+    "EvaluationScoreTolerance": 0.009999999776482582,
+    "TestingMode": "",
+    "ignoreConcurrentRuns": false,
+    "populationSize": 200,
+    "mutationRate": 0.20000000298023225,
+    "elitism": 20,
+    "RepeatEntireTest": 10,
+    "GenerateXCandidates": 10,
+    "ConcurrentFailedCandidates": 5,
+    "MaxCandidates": 30,
+    "GeneratedParameterPrecison": 3,
+    "AutoRun": true,
+    "MultiObjectiveEvaluationMethod": "MaxMin (Maximise Minimise)",
+    "TestingAggregationMethods": [
+        "MaxMin (Maximise Minimise)",
+        "Arithmetic Mean (Simple Average)"
+    ],
+    "softmaxFactor": 1.0,
+    "threshold": 0.5,
+    "allWatchVariableOptions": [],
+    "watchVariableOptions": [
+        "MinRows",
+        "MaxRows",
+        "m_BoardRows",
+        "MinColumns",
+        "MaxColumns",
+        "m_BoardColumns",
+        "NumCellTypes",
+        "m_BasicCellPoints",
+        "m_SpecialCell1Points",
+        "m_SpecialCell2Points"
+    ],
+    "objectivesAllWatchVariableOptions": [],
+    "objectivesWatchVariableOptions": [
+        "m_MovesMade",
+        "m_SuccessfulRuns",
+        "m_TotalMoves",
+        "m_TotalPoints",
+        "m_TotalBasicCellPoints",
+        "m_TotalSpecialCell1Points",
+        "m_TotalSpecialCell2Points",
+        "m_TotalRefreshBoard",
+        "m_AverageBetweenMovesTime"
+    ],
+    "_balancerConfigItemGroupData": [
+        {
+            "script": {
+                "instanceID": 20900
+            },
+            "scriptClassName": "Unity.MLAgentsExamples.Match3Board, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "Match3Board",
+            "DefaultMinBound": 0.0,
+            "DefaultMaxBound": 0.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_BoardRows",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 6.0,
+                    "MaxBound": 9.0,
+                    "CurrentValue": 8.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_BoardColumns",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 6.0,
+                    "MaxBound": 8.0,
+                    "CurrentValue": 8.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_BasicCellPoints",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 1.0,
+                    "MaxBound": 2.0,
+                    "CurrentValue": 2.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_SpecialCell1Points",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 2.0,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 2.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_SpecialCell2Points",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 2.0,
+                    "MaxBound": 4.0,
+                    "CurrentValue": 2.0,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "_balancerConfigObjectiveItemGroupData": [
+        {
+            "script": {
+                "instanceID": 20452
+            },
+            "scriptClassName": "Unity.MLAgentsExamples.Match3Agent, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "balancerConfigObjectiveItemData": [
+                {
+                    "enabled": true,
+                    "permutationId": "M",
+                    "objectiveVariableName": "m_TotalMoves",
+                    "maximisedMinimised": true,
+                    "lowerBound": 15.0,
+                    "upperBound": 60.0,
+                    "minBound": 0.0,
+                    "maxBound": 60.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "P",
+                    "objectiveVariableName": "m_TotalPoints",
+                    "maximisedMinimised": false,
+                    "lowerBound": 130.0,
+                    "upperBound": 150.0,
+                    "minBound": 0.0,
+                    "maxBound": 200.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "B",
+                    "objectiveVariableName": "m_TotalRefreshBoard",
+                    "maximisedMinimised": false,
+                    "lowerBound": 0.0,
+                    "upperBound": 25.0,
+                    "minBound": 0.0,
+                    "maxBound": 60.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "T",
+                    "objectiveVariableName": "m_AverageBetweenMovesTime",
+                    "maximisedMinimised": false,
+                    "lowerBound": 1.5,
+                    "upperBound": 2.0,
+                    "minBound": 0.0,
+                    "maxBound": 60.0,
+                    "weight": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "totalConfigItems": 5,
+    "useWeights": false,
+    "_balancerConfigTestingItem": [
+        {
+            "enabled": true,
+            "variable": "m_BoardRows",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 6.0
+                },
+                {
+                    "value": 9.0
+                },
+                {
+                    "value": 9.0
+                },
+                {
+                    "value": 7.0
+                },
+                {
+                    "value": 7.0
+                },
+                {
+                    "value": 7.0
+                },
+                {
+                    "value": 7.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 7.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_BoardColumns",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 6.0
+                },
+                {
+                    "value": 6.0
+                },
+                {
+                    "value": 6.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_BasicCellPoints",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_SpecialCell1Points",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_SpecialCell2Points",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                }
+            ]
+        }
+    ],
+    "SelectDatabase": "_1_Match3_Pareto_Balancing_MaxMin_Successes"
+}

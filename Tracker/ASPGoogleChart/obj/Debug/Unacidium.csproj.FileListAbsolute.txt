@@ -1,0 +1,27 @@
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\ASPGoogleChart.dll.config
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\ASPGoogleChart.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\ASPGoogleChart.pdb
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\AspNet.ScriptManager.jQuery.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\AspNet.ScriptManager.jQuery.UI.Combined.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.AspNet.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.Core.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.OAuth.Consumer.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.OAuth.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.OpenId.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.OpenId.RelyingParty.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\EntityFramework.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\Microsoft.AspNet.Membership.OpenAuth.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\Microsoft.Web.Infrastructure.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\System.Web.Providers.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\EntityFramework.xml
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.Core.xml
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.OAuth.xml
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.OAuth.Consumer.xml
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.OpenId.xml
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.OpenId.RelyingParty.xml
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\bin\DotNetOpenAuth.AspNet.xml
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\obj\Debug\Unacidium.csprojResolveAssemblyReference.cache
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\obj\Debug\ASPGoogleChart.dll
+C:\Users\The Beast El Jemo\Downloads\ASPGoogleLineChart (1)\ASPGoogleChart\ASPGoogleChart\obj\Debug\ASPGoogleChart.pdb
+C:\Users\jempatel\Documents\GitHub\GameBalancingTool\Tracker\ASPGoogleChart\obj\Debug\Unacidium.csproj.AssemblyReference.cache
+C:\Users\jempatel\Documents\GitHub\GameBalancingTool\Tracker\ASPGoogleChart\obj\Debug\Unacidium.csproj.CoreCompileInputs.cache

@@ -1,0 +1,547 @@
+{
+    "DatabaseName": "_1_CaptureTheFlag_X_",
+    "DatabaseNameGenerated": "_1_CaptureTheFlag_X_Testing_Arithmetic",
+    "MaxGenerations": 1000,
+    "TestingMaxReruns": 100,
+    "MaxRunCount": 5,
+    "CompleteXSuccessfulRuns": 5,
+    "CustomTableName": "Testing",
+    "OverrideTableName": false,
+    "FrameworkMode": "TESTING",
+    "BalancingMode": "Multi-Objective",
+    "MultiObjectiveMode": "Scalarised",
+    "EvaluationScoreTolerance": 0.009999999776482582,
+    "TestingMode": "",
+    "ignoreConcurrentRuns": false,
+    "populationSize": 200,
+    "mutationRate": 0.20000000298023225,
+    "elitism": 20,
+    "RepeatEntireTest": 10,
+    "GenerateXCandidates": 10,
+    "ConcurrentFailedCandidates": 5,
+    "MaxCandidates": 30,
+    "GeneratedParameterPrecison": 3,
+    "AutoRun": true,
+    "MultiObjectiveEvaluationMethod": "MaxMin (Maximise Minimise)",
+    "TestingAggregationMethods": [
+        "Arithmetic Mean (Simple Average)",
+        "MaxMin (Maximise Minimise)"
+    ],
+    "softmaxFactor": 1.0,
+    "threshold": 0.5,
+    "allWatchVariableOptions": [],
+    "watchVariableOptions": [
+        "m_ShootingRate",
+        "m_ThrowForce"
+    ],
+    "objectivesAllWatchVariableOptions": [],
+    "objectivesWatchVariableOptions": [
+        "m_BallSpawnRadius",
+        "m_NumberOfBallsToSpawn",
+        "m_MaxNumberOfBallsToSpawn",
+        "m_PlayerMaxHitPoints",
+        "m_PupleStuns",
+        "m_BlueStuns",
+        "m_TotalStuns",
+        "m_PurpleBallsThrown",
+        "m_BlueBallsThrown",
+        "m_TotalBallsThrown",
+        "m_TimeToCapturePurpleFlag",
+        "m_TimeToCaptureBlueFlag",
+        "m_LevelEndTime"
+    ],
+    "_balancerConfigItemGroupData": [
+        {
+            "script": {
+                "instanceID": 20672
+            },
+            "scriptClassName": "DodgeBallGameController, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "DodgeballGameController",
+            "DefaultMinBound": 0.0,
+            "DefaultMaxBound": 0.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_BallSpawnRadius",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 2.0,
+                    "MaxBound": 6.0,
+                    "CurrentValue": 3.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_NumberOfBallsToSpawn",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 4.0,
+                    "MaxBound": 10.0,
+                    "CurrentValue": 7.0,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_PlayerMaxHitPoints",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 3.0,
+                    "MaxBound": 7.0,
+                    "CurrentValue": 4.0,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        },
+        {
+            "script": {
+                "instanceID": 18818
+            },
+            "scriptClassName": "DodgeBallAgent, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "DodgeballAgent",
+            "DefaultMinBound": 0.0,
+            "DefaultMaxBound": 0.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_MaxBallsToPickup",
+                    "dataType": "INT",
+                    "SQLType": "Int",
+                    "MinBound": 2.0,
+                    "MaxBound": 4.0,
+                    "CurrentValue": 3.0,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        },
+        {
+            "script": {
+                "instanceID": 18620
+            },
+            "scriptClassName": "MLAgents.AgentCubeMovement, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "AgentCubeMovement",
+            "DefaultMinBound": 0.0,
+            "DefaultMaxBound": 0.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_AgentRunSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 5.0,
+                    "MaxBound": 15.0,
+                    "CurrentValue": 12.788000106811524,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        },
+        {
+            "script": {
+                "instanceID": 17756
+            },
+            "scriptClassName": "ThrowBall, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "Throwball",
+            "DefaultMinBound": 0.0,
+            "DefaultMaxBound": 0.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_ShootingRate",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 1.0,
+                    "MaxBound": 10.0,
+                    "CurrentValue": 8.630000114440918,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_ThrowForce",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 1.0,
+                    "MaxBound": 5.0,
+                    "CurrentValue": 3.0980000495910646,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "_balancerConfigObjectiveItemGroupData": [
+        {
+            "script": {
+                "instanceID": 20672
+            },
+            "scriptClassName": "DodgeBallGameController, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "balancerConfigObjectiveItemData": [
+                {
+                    "enabled": true,
+                    "permutationId": "P",
+                    "objectiveVariableName": "m_PurpleBallsThrown",
+                    "maximisedMinimised": true,
+                    "lowerBound": 20.0,
+                    "upperBound": 100.0,
+                    "minBound": 0.0,
+                    "maxBound": 100.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "B",
+                    "objectiveVariableName": "m_BlueBallsThrown",
+                    "maximisedMinimised": true,
+                    "lowerBound": 20.0,
+                    "upperBound": 100.0,
+                    "minBound": 0.0,
+                    "maxBound": 100.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "T",
+                    "objectiveVariableName": "m_TotalBallsThrown",
+                    "maximisedMinimised": true,
+                    "lowerBound": 40.0,
+                    "upperBound": 100.0,
+                    "minBound": 0.0,
+                    "maxBound": 100.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "U",
+                    "objectiveVariableName": "m_TimeToCapturePurpleFlag",
+                    "maximisedMinimised": false,
+                    "lowerBound": 7.0,
+                    "upperBound": 20.0,
+                    "minBound": 0.0,
+                    "maxBound": 1000.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "F",
+                    "objectiveVariableName": "m_TimeToCaptureBlueFlag",
+                    "maximisedMinimised": false,
+                    "lowerBound": 7.0,
+                    "upperBound": 20.0,
+                    "minBound": 0.0,
+                    "maxBound": 1000.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "E",
+                    "objectiveVariableName": "m_LevelEndTime",
+                    "maximisedMinimised": false,
+                    "lowerBound": 15.0,
+                    "upperBound": 30.0,
+                    "minBound": 0.0,
+                    "maxBound": 1000.0,
+                    "weight": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "totalConfigItems": 7,
+    "useWeights": false,
+    "_balancerConfigTestingItem": [
+        {
+            "enabled": true,
+            "variable": "m_BallSpawnRadius",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 5.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 5.0
+                },
+                {
+                    "value": 5.0
+                },
+                {
+                    "value": 5.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 3.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_NumberOfBallsToSpawn",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 8.0
+                },
+                {
+                    "value": 7.0
+                },
+                {
+                    "value": 7.0
+                },
+                {
+                    "value": 7.0
+                },
+                {
+                    "value": 5.0
+                },
+                {
+                    "value": 5.0
+                },
+                {
+                    "value": 5.0
+                },
+                {
+                    "value": 10.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_PlayerMaxHitPoints",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 6.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 7.0
+                },
+                {
+                    "value": 7.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_MaxBallsToPickup",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 3.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 2.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                },
+                {
+                    "value": 4.0
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_AgentRunSpeed",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 9.104999542236329
+                },
+                {
+                    "value": 8.904000282287598
+                },
+                {
+                    "value": 8.904000282287598
+                },
+                {
+                    "value": 6.0
+                },
+                {
+                    "value": 10.852999687194825
+                },
+                {
+                    "value": 6.256999969482422
+                },
+                {
+                    "value": 7.229000091552734
+                },
+                {
+                    "value": 8.527000427246094
+                },
+                {
+                    "value": 8.527000427246094
+                },
+                {
+                    "value": 11.949000358581543
+                },
+                {
+                    "value": 11.949000358581543
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_ShootingRate",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 5.1620001792907719
+                },
+                {
+                    "value": 5.1620001792907719
+                },
+                {
+                    "value": 5.1620001792907719
+                },
+                {
+                    "value": 2.944999933242798
+                },
+                {
+                    "value": 4.565000057220459
+                },
+                {
+                    "value": 3.5339999198913576
+                },
+                {
+                    "value": 3.5339999198913576
+                },
+                {
+                    "value": 2.694999933242798
+                },
+                {
+                    "value": 1.1160000562667847
+                },
+                {
+                    "value": 1.1160000562667847
+                },
+                {
+                    "value": 6.658999919891357
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_ThrowForce",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 4.638999938964844
+                },
+                {
+                    "value": 3.8970000743865969
+                },
+                {
+                    "value": 4.534999847412109
+                },
+                {
+                    "value": 2.993000030517578
+                },
+                {
+                    "value": 1.659999966621399
+                },
+                {
+                    "value": 4.460000038146973
+                },
+                {
+                    "value": 4.084000110626221
+                },
+                {
+                    "value": 1.9140000343322755
+                },
+                {
+                    "value": 4.210999965667725
+                },
+                {
+                    "value": 1.6059999465942383
+                },
+                {
+                    "value": 1.6059999465942383
+                }
+            ]
+        }
+    ],
+    "SelectDatabase": "_1_CaptureTheFlag_Pareto_Balancing_MaxMin"
+}

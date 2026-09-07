@@ -1,0 +1,77 @@
+.container {
+    background-color: #4f4f4f;
+    margin: 5px 10px 5px 0px;
+    padding: 5px;  
+    border-width: 3px;
+    border-radius: 10px;
+    border-color: #696966;
+}
+
+.tabSelected {
+    background-color: #696966;
+    margin: 5px 10px 5px 0px;
+    padding: 5px;  
+    border-width: 3px;
+    border-radius: 10px;
+    border-color: #696966;
+}
+
+
+.tabDeselected {
+    background-color: #525252;
+    margin: 5px 10px 5px 0px;
+    padding: 5px;  
+    border-width: 3px;
+    border-radius: 10px;
+    border-color: #525252;
+}
+
+.heading{
+    margin: 5px 0px 10px 0px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: #adadac;
+}
+/* Style for tabs */
+
+#tabs {
+    flex-direction: row;
+    background-color: #525252;
+    -unity-font-style: bold;
+    font-size: 14px;
+}
+
+/* Sets each label in tabs to have the same size. */
+.tab {
+    background-color: #525252;
+    margin: 5px 10px 5px 0px;
+    border-width: 3px;
+    border-radius: 5px;        
+    -unity-font-style: normal;
+    border-color: #525252;
+}
+
+.currentlySelectedTab {
+    background-color: #696966;
+    margin: 5px 10px 5px 0px;
+    border-width: 3px;
+    -unity-font-style: bold;
+    border-radius: 5px;
+    border-color: #696966;
+}
+
+/* Style for tabContent */
+#tabContent {
+    background-color: #4f4f4f;
+    margin: 5px 10px 5px 0px;
+    padding: 5px;  
+    border-width: 3px;
+    border-radius: 10px;
+    border-color: #696966;
+}
+
+/* Hides the unselected tab content */
+.unselectedContent {
+    display: none;
+}

@@ -1,0 +1,268 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8f8ef1fdc0974a70aa22fffb7a5410d, type: 3}
+  m_Name: BM_Soccer
+  m_EditorClassIdentifier: 
+  balancerConfigurations:
+  - {fileID: 564883001863382608}
+--- !u!114 &564883001863382608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73e108e47a0094cd581b87f23a40ae15, type: 3}
+  m_Name: SoccerConfig
+  m_EditorClassIdentifier: 
+  DatabaseName: _1_Soccer_Pareto_
+  DatabaseNameGenerated: _1_Soccer_Pareto_Testing_Arithmetic
+  MaxGenerations: 1000
+  TestingMaxReruns: 100
+  MaxRunCount: 5
+  CompleteXSuccessfulRuns: 5
+  CustomTableName: Testing
+  OverrideTableName: 0
+  FrameworkMode: TESTING
+  BalancingMode: Multi-Objective
+  MultiObjectiveMode: Scalarised
+  EvaluationScoreTolerance: 0.01
+  TestingMode: 
+  ignoreConcurrentRuns: 0
+  populationSize: 200
+  mutationRate: 0.2
+  elitism: 20
+  RepeatEntireTest: 10
+  GenerateXCandidates: 10
+  ConcurrentFailedCandidates: 5
+  MaxCandidates: 30
+  GeneratedParameterPrecison: 3
+  AutoRun: 1
+  MultiObjectiveEvaluationMethod: MaxMin (Maximise Minimise)
+  TestingAggregationMethods:
+  - Arithmetic Mean (Simple Average)
+  - MaxMin (Maximise Minimise)
+  softmaxFactor: 1
+  threshold: 0.5
+  allWatchVariableOptions: []
+  watchVariableOptions:
+  - m_KickPowerForce
+  - m_Existential
+  - m_LateralSpeed
+  - m_ForwardSpeed
+  - m_StrikerLateralSpeed
+  - m_StrikerForwardSpeed
+  - m_OtherLateralSpeed
+  - m_OtherForwardSpeed
+  - m_GoalieLateralSpeed
+  - m_GoalieForwardSpeed
+  objectivesAllWatchVariableOptions: []
+  objectivesWatchVariableOptions:
+  - m_PurpleTeamGoals
+  - m_BlueTeamGoals
+  - m_TotalGoals
+  - elapsedTime
+  - m_TimeBetweenPurpleGoals
+  - m_TimeBetweenBlueGoals
+  - m_TimeBetweenAllGoals
+  _balancerConfigItemGroupData:
+  - script: {fileID: 11500000, guid: 2a2688ef4a36349f9aa010020c32d198, type: 3}
+    scriptClassName: AgentSoccer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    Title: AgentSoccer
+    DefaultMinBound: 0
+    DefaultMaxBound: 0
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_StrikerLateralSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 0.1
+      MaxBound: 3
+      CurrentValue: 0.3
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_StrikerForwardSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 0.1
+      MaxBound: 3
+      CurrentValue: 1.3
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_GoalieLateralSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 0.1
+      MaxBound: 3
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_GoalieForwardSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 0.1
+      MaxBound: 3
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_KickPowerForce
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 0.1
+      MaxBound: 2
+      CurrentValue: 1
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  _balancerConfigObjectiveItemGroupData:
+  - script: {fileID: 11500000, guid: 4e397bc3ae78c466a8d44400f5b68e38, type: 3}
+    scriptClassName: SoccerEnvController, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    balancerConfigObjectiveItemData:
+    - enabled: 1
+      permutationId: P
+      objectiveVariableName: m_PurpleTeamGoals
+      maximisedMinimised: 1
+      lowerBound: 5
+      upperBound: 25
+      minBound: 0
+      maxBound: 25
+      weight: 0
+    - enabled: 1
+      permutationId: B
+      objectiveVariableName: m_BlueTeamGoals
+      maximisedMinimised: 1
+      lowerBound: 5
+      upperBound: 25
+      minBound: 0
+      maxBound: 25
+      weight: 0
+    - enabled: 1
+      permutationId: T
+      objectiveVariableName: m_TotalGoals
+      maximisedMinimised: 1
+      lowerBound: 5
+      upperBound: 25
+      minBound: 0
+      maxBound: 25
+      weight: 0
+    - enabled: 1
+      permutationId: U
+      objectiveVariableName: m_TimeBetweenPurpleGoals
+      maximisedMinimised: 0
+      lowerBound: 5
+      upperBound: 9
+      minBound: 0
+      maxBound: 60
+      weight: 0
+    - enabled: 1
+      permutationId: L
+      objectiveVariableName: m_TimeBetweenBlueGoals
+      maximisedMinimised: 0
+      lowerBound: 5
+      upperBound: 9
+      minBound: 0
+      maxBound: 60
+      weight: 0
+    - enabled: 1
+      permutationId: G
+      objectiveVariableName: m_TimeBetweenAllGoals
+      maximisedMinimised: 0
+      lowerBound: 3
+      upperBound: 5
+      minBound: 0
+      maxBound: 60
+      weight: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  totalConfigItems: 5
+  useWeights: 0
+  _balancerConfigTestingItem:
+  - enabled: 1
+    variable: m_StrikerLateralSpeed
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 2.404
+    - value: 0.139
+    - value: 0.139
+    - value: 0.292
+    - value: 0.684
+    - value: 1.731
+    - value: 1.951
+    - value: 1.951
+    - value: 1.951
+    - value: 1.951
+  - enabled: 1
+    variable: m_StrikerForwardSpeed
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 2.469
+    - value: 2.469
+    - value: 2.597
+    - value: 2.357
+    - value: 2.801
+    - value: 2.801
+    - value: 2.801
+    - value: 2.801
+    - value: 2.801
+    - value: 2.801
+  - enabled: 1
+    variable: m_GoalieLateralSpeed
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 1.645
+    - value: 1.645
+    - value: 1.018
+    - value: 1.018
+    - value: 1.018
+    - value: 2.464
+    - value: 2.935
+    - value: 2.935
+    - value: 2.935
+    - value: 2.935
+  - enabled: 1
+    variable: m_GoalieForwardSpeed
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 1
+    - value: 1.078
+    - value: 1.078
+    - value: 1.415
+    - value: 1.415
+    - value: 1.415
+    - value: 1.415
+    - value: 1.415
+    - value: 1.696
+    - value: 1.696
+  - enabled: 1
+    variable: m_KickPowerForce
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 1.554
+    - value: 1.554
+    - value: 0.875
+    - value: 0.875
+    - value: 0.875
+    - value: 0.875
+    - value: 1.917
+    - value: 1.917
+    - value: 1.917
+    - value: 1.917
+  SelectDatabase: _1_Soccer_Pareto_Balancing_MaxMin

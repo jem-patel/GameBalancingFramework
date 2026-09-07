@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement style="height: 19.4px;
+ width: 354.2px;">
+        <ui:Label text="Label" name="Lable" style="position: absolute;
+ top: 1.5px;
+ left: 16px;
+ height: 16px;
+ width: 255.4px;
+ -unity-text-align: middle-left;
+ background-color: rgba(255, 255, 255, 0);" />
+        <ui:VisualElement name="LeftIcon" style="height: 16px;
+ width: 16px;
+ position: absolute;
+ top: 1.5px;
+ left: 1px;" />
+        <ui:VisualElement name="RightIcon" style="height: 16px;
+ width: 16px;
+ position: absolute;
+ top: 1.8px;
+ left: 337.2px;
+ background-image: resource(&apos;Icons/navigate_next&apos;);
+ align-items: center;" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,29 @@
+{
+    "Balancer": {
+        "checkpoints": [
+            {
+                "steps": 3431,
+                "file_path": "results\\Balancer\\Balancer\\Balancer-3431.onnx",
+                "reward": -3.0,
+                "creation_time": 1651084127.9252725,
+                "auxillary_file_paths": [
+                    "results\\Balancer\\Balancer\\Balancer-3431.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 3431,
+            "file_path": "results\\Balancer\\Balancer.onnx",
+            "reward": -3.0,
+            "creation_time": 1651084127.9252725,
+            "auxillary_file_paths": [
+                "results\\Balancer\\Balancer\\Balancer-3431.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.27.0",
+        "torch_version": "1.11.0+cpu"
+    }
+}

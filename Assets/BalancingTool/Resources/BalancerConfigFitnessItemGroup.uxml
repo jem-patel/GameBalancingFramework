@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/BalancingTool/Editor/Resources/BalancerConfigItemGroup.uss?fileID=7433441132597879392&amp;guid=398be966b6ce63f4f9e2bb24941cd195&amp;type=3#BalancerConfigItemGroup" />
+    <ui:VisualElement name="Screen" class="container" style="height: 100%; width: 100%;">
+        <ui:ScrollView style="height: auto; width: auto; flex-direction: column; margin-left: 1px; margin-right: 1px;">
+            <ui:VisualElement name="Group" style="height: auto; width: auto; flex-direction: column; align-items: flex-start; align-self: stretch;">
+                <uie:ObjectField name="configScript" label="Config Script" allow-scene-objects="false" style="max-width: none; width: 394px; max-height: none; align-items: center; justify-content: flex-start; align-self: auto; flex-direction: row; margin-bottom: 5px; padding-top: 5px;">
+                    <ui:Button text="Delete" display-tooltip-when-elided="true" name="DeleteButton" style="width: 55px; white-space: nowrap; -unity-text-align: middle-center; height: 19px;" />
+                </uie:ObjectField>
+                <ui:Label tabindex="-1" text="                      Control Variable                      Max/Min           Target Range                Bounds" display-tooltip-when-elided="true" enable-rich-text="true" name="withMaxMin" style="height: auto; width: 562px; color: rgb(0, 0, 0); -unity-font-style: bold; border-left-color: rgba(0, 0, 0, 0); border-right-color: rgba(0, 0, 0, 0); border-top-color: rgba(0, 0, 0, 0); border-bottom-color: rgba(0, 0, 0, 0); padding-top: 10px;" />
+                <ui:Label tabindex="-1" text="                                   Control Variable                                   Target Range                Bounds" display-tooltip-when-elided="true" enable-rich-text="true" name="withoutMaxMin" style="height: auto; width: 562px; color: rgb(0, 0, 0); -unity-font-style: bold; border-left-color: rgba(0, 0, 0, 0); border-right-color: rgba(0, 0, 0, 0); border-top-color: rgba(0, 0, 0, 0); border-bottom-color: rgba(0, 0, 0, 0); padding-top: 10px;" />
+                <ui:ListView name="GroupArea" style="min-height: auto; max-height: none; width: 549px; height: auto;" />
+                <ui:VisualElement style="height: 40px; width: 100%; flex-direction: row-reverse; align-items: stretch;">
+                    <ui:Button text="Add Item" display-tooltip-when-elided="true" name="AddItem" style="width: 80px; white-space: nowrap; -unity-text-align: middle-center; height: 19px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>

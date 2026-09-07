@@ -1,0 +1,161 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/BalancingTool/Resources/BalancerConfigEditor.uss?fileID=7433441132597879392&amp;guid=c67b59e760718476ab29af6349c3ed87&amp;type=3#BalancerConfigEditor" />
+    <ui:VisualElement name="BalancerSystem" class="container">
+        <ui:Label text="Balancer System" class="heading" />
+        <ui:VisualElement class="Recontainer" style="flex-grow: 1; background-color: rgb(106, 106, 106); opacity: 1; visibility: visible; overflow: visible; display: flex; border-left-color: rgb(68, 68, 68); border-right-color: rgb(68, 68, 68); border-top-color: rgb(68, 68, 68); border-bottom-color: rgb(68, 68, 68); -unity-background-image-tint-color: rgba(0, 0, 0, 0); margin-bottom: 5px;">
+            <ui:DropdownField label="Framework Mode" index="0" choices="BALANCING,TESTING,TRAINING" name="frameworkMode" style="justify-content: flex-end; flex-direction: row; align-self: flex-start; max-width: 313px; width: 313px;" />
+            <ui:DropdownField label="Balancing Mode" index="0" choices="Multi-Objective,Single-Objective, Sequence-Objective" name="balancingMode" style="justify-content: flex-end; flex-direction: row; align-self: flex-start; max-width: 313px; width: 313px;" />
+            <ui:DropdownField label="Multi-Objective Mode" index="0" choices="Scalarised, Pareto (Non-dominated Sorting) " name="multiobjectivemode" view-data-key="multiobjectivemode" style="justify-content: flex-end; flex-direction: row; align-self: flex-start; max-width: 313px; width: 313px;" />
+            <ui:FloatField label="Evaluation Tolerance" value="0.01" name="EvaluationScoreTolerance" style="width: 183px;" />
+            <ui:VisualElement class="container" style="flex-grow: 1; background-color: rgb(119, 119, 119); border-left-color: rgb(119, 119, 119); border-right-color: rgb(119, 119, 119); border-top-color: rgb(119, 119, 119); border-bottom-color: rgb(119, 119, 119);">
+                <ui:Foldout text="GA Parameters" style="margin-left: 7px; margin-right: 7px; margin-top: 5px; -unity-font-style: normal; text-overflow: clip; -unity-background-image-tint-color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0.09); padding-bottom: 4px; margin-bottom: 4px;">
+                    <ui:GroupBox>
+                        <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row; align-items: center; justify-content: flex-start; max-width: 72%; align-self: stretch; margin-left: -2px; margin-right: 4px; margin-top: 2px; margin-bottom: 2px; opacity: 1; display: none;">
+                            <ui:Label tabindex="-1" text=" Use Weights" display-tooltip-when-elided="true" name="useWeightsLabel" style="margin-left: 0; -unity-text-align: upper-left; padding-left: 0;" />
+                            <ui:Toggle name="useWeights" style="margin-left: 61px;" />
+                        </ui:VisualElement>
+                        <ui:IntegerField label="Population Size" value="200" name="populationSize" readonly="false" focusable="true" picking-mode="Ignore" style="max-width: 190px; margin-left: 0; width: 208px; flex-direction: row; display: flex; overflow: hidden;" />
+                        <ui:FloatField label="Mutation Rate" value="0.2" name="mutationRate" style="margin-left: 0; max-width: 208px; width: 190px;" />
+                        <ui:IntegerField label="Elitism" value="50" name="elitism" style="max-width: 190px; margin-left: 0; width: 208px; flex-direction: row;" />
+                    </ui:GroupBox>
+                </ui:Foldout>
+                <ui:Foldout text="Balancing Parameters" name="Balancing" style="margin-left: 7px; margin-right: 7px; margin-top: 5px; -unity-font-style: normal; text-overflow: clip; -unity-background-image-tint-color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0.09); padding-bottom: 4px; margin-bottom: 4px;">
+                    <ui:GroupBox>
+                        <ui:Foldout text="General" style="align-self: stretch; align-items: stretch; justify-content: flex-start; flex-direction: column; -unity-font-style: normal;">
+                            <ui:GroupBox style="padding-top: 0; padding-bottom: 0; padding-left: 0;">
+                                <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row; align-items: center; justify-content: flex-start; max-width: 72%; align-self: stretch; margin-left: -2px; margin-right: 4px; margin-top: 2px; margin-bottom: 2px;">
+                                    <ui:Label tabindex="-1" text=" Autoplay             " display-tooltip-when-elided="true" name="autoplayLabel" style="margin-left: 0; -unity-text-align: upper-left; padding-left: 0;" />
+                                    <ui:Toggle name="autoPlay" value="true" style="margin-left: 63px;" />
+                                </ui:VisualElement>
+                                <ui:IntegerField label="Generations" value="1000" name="maxGenerations" style="max-width: 176px; margin-left: 0; width: 208px; flex-direction: row;" />
+                                <ui:IntegerField label="Environments" value="5" name="maxRunCount" style="max-width: 176px; margin-left: 0; width: 208px; flex-direction: row;" />
+                                <ui:IntegerField label="Parameter Precison" value="3" name="parameterPrecison" style="max-width: 176px; margin-left: 0; width: 208px; flex-direction: row; align-items: center; align-self: stretch;" />
+                            </ui:GroupBox>
+                        </ui:Foldout>
+                        <ui:Foldout text="Concurrent Runs">
+                            <ui:GroupBox style="padding-top: 0; padding-bottom: 0; padding-left: 0;">
+                                <ui:VisualElement name="VisualElement" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row; align-items: center; justify-content: flex-start; max-width: 72%; align-self: stretch; margin-left: -2px; margin-right: 4px; margin-top: 2px; margin-bottom: 2px;">
+                                    <ui:Label tabindex="-1" text=" Ignore Concurrent Runs" display-tooltip-when-elided="true" name="ignoreConcurrentRunsLabel" style="margin-left: 0; -unity-text-align: upper-left; padding-left: 0;" />
+                                    <ui:Toggle name="ignoreConcurrentRuns" value="false" style="margin-left: 23px;" />
+                                </ui:VisualElement>
+                                <ui:IntegerField label="Concurrent Runs" value="5" name="completeXSuccessfulRuns" style="max-width: 176px; margin-left: 0; width: 208px; flex-direction: row;" />
+                            </ui:GroupBox>
+                        </ui:Foldout>
+                        <ui:Foldout text="Candidates">
+                            <ui:GroupBox style="padding-top: 0; padding-bottom: 5px; padding-left: 0;">
+                                <ui:IntegerField label="Successful Candidates" value="10" name="GenerateXCandidates" style="max-width: 176px; margin-left: 0; width: 208px; flex-direction: row;" />
+                                <ui:IntegerField label="Failed Candidates" value="5" name="ConcurrentFailedCandidates" style="max-width: 176px; margin-left: 0; width: 208px; flex-direction: row;" />
+                                <ui:IntegerField label="Max Candidates" value="30" name="MaxCandidates" style="max-width: 176px; margin-left: 0; width: 208px; flex-direction: row;" />
+                            </ui:GroupBox>
+                        </ui:Foldout>
+                    </ui:GroupBox>
+                </ui:Foldout>
+                <ui:Foldout text="Testing Parameters" name="Testing" style="margin-left: 7px; margin-right: 7px; margin-top: 5px; -unity-font-style: normal; text-overflow: clip; -unity-background-image-tint-color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0.09); padding-bottom: 4px; margin-bottom: 4px;">
+                    <ui:GroupBox>
+                        <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row; align-items: center; justify-content: flex-start; max-width: 72%; align-self: stretch; margin-left: -2px; margin-right: 4px; margin-top: 2px; margin-bottom: 2px;">
+                            <ui:Label tabindex="-1" text=" Autoplay                 " display-tooltip-when-elided="true" name="autoplayLabel" style="margin-left: 0; -unity-text-align: upper-left; padding-left: 0;" />
+                            <ui:Toggle name="autoPlayTesting" value="true" style="margin-left: 63px;" />
+                        </ui:VisualElement>
+                        <ui:IntegerField label="Max Runs" value="100" name="testingMaxReruns" style="max-width: 190px; margin-left: 0; width: 208px; flex-direction: row;" />
+                        <ui:IntegerField label="Environments" value="5" name="maxRunCount1" style="max-width: 190px; margin-left: 0; width: 208px; flex-direction: row;" />
+                        <ui:IntegerField label="Repeat Entire Test" value="10" name="RepeatEntireTest" style="max-width: 190px; margin-left: 0; width: 208px; flex-direction: row;" />
+                    </ui:GroupBox>
+                </ui:Foldout>
+            </ui:VisualElement>
+            <ui:Button text="Export Config" name="btnExportConfig" style="background-color: rgb(106, 106, 106); color: rgb(240, 240, 240); width: 154px; align-items: center; align-self: center;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="ResultsManager" class="container" style="height: auto;">
+        <ui:Label text="Results Manager" class="heading" style="color: rgb(173, 173, 172); -unity-font-style: bold; height: 36px;" />
+        <ui:VisualElement class="Recontainer" style="flex-grow: 1; background-color: rgb(106, 106, 106); opacity: 1; visibility: visible; overflow: visible; display: flex; border-left-color: rgb(68, 68, 68); border-right-color: rgb(68, 68, 68); border-top-color: rgb(68, 68, 68); border-bottom-color: rgb(68, 68, 68); -unity-background-image-tint-color: rgba(0, 0, 0, 0); margin-bottom: 5px;">
+            <ui:VisualElement class="container" style="flex-grow: 1; background-color: rgb(119, 119, 119); border-left-color: rgb(143, 141, 141); border-right-color: rgb(143, 141, 141); border-top-color: rgb(143, 141, 141); border-bottom-color: rgb(143, 141, 141);">
+                <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row; align-items: center; justify-content: flex-start; max-width: 72%; align-self: stretch; margin-left: 0; margin-right: 4px; margin-top: 2px; margin-bottom: 2px;">
+                    <ui:Label tabindex="-1" text=" Override TableName" display-tooltip-when-elided="true" />
+                    <ui:Toggle name="overrideTableName" style="margin-left: 7px;" />
+                    <ui:TextField picking-mode="Ignore" name="customTableName" value="None" style="width: auto; max-width: 169px; margin-left: 11px;" />
+                </ui:VisualElement>
+                <ui:TextField picking-mode="Ignore" label="Database Name" value="GameConfig" name="databaseName" style="color: rgb(0, 0, 0); -unity-font-style: normal; width: auto; margin-right: 6px; background-color: rgba(119, 119, 119, 0); border-left-color: rgba(143, 141, 141, 0); border-right-color: rgba(143, 141, 141, 0); border-top-color: rgba(143, 141, 141, 0); border-bottom-color: rgba(143, 141, 141, 0); height: auto; padding-top: 15px; padding-bottom: 15px; padding-right: 2px;" />
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: center; margin-top: 10px; margin-bottom: 5px;">
+                <ui:Button text="UpdateTemplate" name="btnUpdateTemplate" style="width: 154px; -unity-text-align: middle-center; align-self: center; background-color: rgb(88, 88, 88); color: rgb(240, 240, 240); -unity-text-outline-color: rgba(0, 0, 0, 0);" />
+                <ui:Button text="Create Database" name="btnCreateDatabase" style="width: 154px; -unity-text-align: middle-center; align-self: center; background-color: rgb(88, 88, 88); color: rgb(240, 240, 240); -unity-text-outline-color: rgba(0, 0, 0, 0);" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="VisualElement" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); height: 19px;" />
+    <ui:VisualElement name="TabbedMenu" class="container" style="margin-bottom: 0; padding-bottom: 0;">
+        <ui:VisualElement name="tabs" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); align-items: stretch; flex-direction: row; position: absolute; top: -24px; left: 9px; height: 37px;">
+            <ui:Label tabindex="0" text="Balancer" display-tooltip-when-elided="true" name="BalancerTab" class="tab currentlySelectedTab" style="-unity-text-align: middle-center; font-size: 17px; -unity-font-style: bold; margin-left: 5px; margin-right: 11px; margin-bottom: 0; padding-bottom: 0; padding-left: 10px; padding-right: 10px;" />
+            <ui:Label tabindex="1" text="Evaluation" display-tooltip-when-elided="true" name="FitnessTab" class="tab" style="-unity-text-align: middle-center; font-size: 17px; -unity-font-style: bold; margin-left: 11px; margin-right: 11px; margin-bottom: 0; padding-bottom: 0; padding-left: 10px; padding-right: 10px;" />
+            <ui:Label tabindex="2" text="Testing" display-tooltip-when-elided="true" name="TestingTab" enable-rich-text="true" class="tab" style="-unity-text-align: middle-center; font-size: 17px; -unity-font-style: bold; margin-left: 11px; margin-right: 11px; margin-bottom: 0; padding-bottom: 0; padding-left: 10px; padding-right: 10px;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="tabContent" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0);">
+            <ui:VisualElement name="BalancerContent" style="margin-top: 0;">
+                <ui:Label text="Balancer Config" class="heading" />
+                <ui:VisualElement name="configGroup" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0);" />
+                <ui:VisualElement name="configList" />
+                <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: center; align-self: center;">
+                    <ui:Button text="Add New Config" name="btnAddNew" style="background-color: rgb(106, 106, 106); color: rgb(240, 240, 240); width: 154px; -unity-text-outline-color: rgba(106, 106, 106, 0);" />
+                    <ui:Button text="Remove All configs" name="btnRemoveAll" style="background-color: rgb(106, 106, 106); color: rgb(240, 240, 240); width: 154px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="FitnessContent" class="unselectedContent">
+                <ui:Label text="Evaluation Config" class="heading" />
+                <ui:VisualElement name="VisualElement" class="Recontainer" style="flex-grow: 1; background-color: rgb(106, 106, 106); opacity: 1; visibility: visible; overflow: visible; display: flex; border-left-color: rgb(68, 68, 68); border-right-color: rgb(68, 68, 68); border-top-color: rgb(68, 68, 68); border-bottom-color: rgb(68, 68, 68); -unity-background-image-tint-color: rgba(0, 0, 0, 0); margin-bottom: 5px; height: -158px;">
+                    <ui:Foldout text="Evaluation  Parameters" style="margin-left: 7px; margin-right: 7px; margin-top: 5px; -unity-font-style: normal; text-overflow: clip; -unity-background-image-tint-color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0.09); padding-bottom: 4px; margin-bottom: 4px;">
+                        <ui:GroupBox>
+                            <ui:DropdownField label="Testing Mode" index="0" choices="NONE,MIN,MID,MAX" name="testingMode" style="align-self: flex-start; width: 313px; max-width: 313px; display: none;" />
+                            <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+                                <ui:DropdownField label="Aggregation Method " index="0" choices="Arithmetic Mean (Simple Average),MaxMin (Maximise Minimise),Geometric Mean (Multiplicative Aggregation),Harmonic Mean (Low-Value Sensitivity),Minimum Value (Worst-Case Approach),Root Mean Square (RMS - High Value Emphasis),Softmax Scaling (Exponential Weighting),ThresholdBased EvaluationScore (Minimum Criteria),Median (Middle Value Selection)" name="MultiObjectiveEvaluationMethod" style="align-self: flex-start; width: 460px; max-width: 460px; left: -3px;" />
+                            </ui:VisualElement>
+                            <ui:FloatField label="Softmax Factor" value="1" name="softmaxFactor" style="margin-left: 0; max-width: 208px; width: 190px;" />
+                            <ui:FloatField label="Threshold" value="0.5" name="threshold" style="margin-left: 0; max-width: 208px; width: 190px;" />
+                        </ui:GroupBox>
+                    </ui:Foldout>
+                    <ui:VisualElement name="fitnessGroup" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0);" />
+                    <ui:VisualElement name="configList" />
+                    <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: space-around; align-items: center; align-self: center;">
+                        <ui:Button text="Add Objective Group" name="btnAddNewFitness" style="background-color: rgb(106, 106, 106); color: rgb(240, 240, 240); width: 154px;" />
+                        <ui:Button text="Remove All Objectives" name="btnFitnessRemoveAll" style="background-color: rgb(106, 106, 106); color: rgb(240, 240, 240); width: 154px;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="TestingContent" class="unselectedContent">
+                <ui:Label text="Testing Config" class="heading" />
+                <ui:VisualElement name="VisualElement" class="Recontainer" style="flex-grow: 1; background-color: rgb(106, 106, 106); opacity: 1; visibility: visible; overflow: visible; display: flex; border-left-color: rgb(68, 68, 68); border-right-color: rgb(68, 68, 68); border-top-color: rgb(68, 68, 68); border-bottom-color: rgb(68, 68, 68); -unity-background-image-tint-color: rgba(0, 0, 0, 0); margin-bottom: 5px; height: -158px;">
+                    <ui:Foldout text="Testing  Parameters" style="margin-left: 7px; margin-right: 7px; margin-top: 5px; -unity-font-style: normal; text-overflow: clip; -unity-background-image-tint-color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0.09); padding-bottom: 4px; margin-bottom: 4px;">
+                        <ui:GroupBox>
+                            <ui:DropdownField label="Testing Mode" index="0" choices="NONE,MIN,MID,MAX" name="testingMode" style="align-self: flex-start; width: 313px; max-width: 313px; display: none;" />
+                            <ui:VisualElement name="TestingAggregationMethodsContainer" style="flex-grow: 1; margin-left: 6px; margin-right: 6px; margin-top: 4px; margin-bottom: 6px;" />
+                            <ui:FloatField label="Testing Softmax Factor" value="1" name="testingSoftmaxFactor" style="margin-left: 0; max-width: 260px; width: 240px;" />
+                            <ui:FloatField label="Testing Threshold" value="0.5" name="testingThreshold" style="margin-left: 0; max-width: 260px; width: 240px;" />
+                            <ui:VisualElement style="flex-grow: 1; flex-direction: column; justify-content: center; align-items: center;">
+                                <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+                                    <ui:Label text="Selected Database" style="min-width: 140px;" />
+                                    <ui:Label name="SelectedDatabaseLabel" text="No database selected" style="flex-grow: 1;" />
+                                </ui:VisualElement>
+                                <ui:VisualElement style="margin-top: 12px;">
+                                    <ui:VisualElement name="DatabasePickerRow" style="flex-direction: row; align-items: center; margin-bottom: 6px;">
+                                        <ui:Button name="SelectDatabaseButton" text="Select Database" style="margin-left: 6px;" />
+                                        <ui:Button text="Update Values" display-tooltip-when-elided="true" name="UpdateTestingValues" style="width: 99px;" />
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:GroupBox>
+                    </ui:Foldout>
+                    <ui:VisualElement class="container" style="flex-grow: 1; background-color: rgb(119, 119, 119); border-left-color: rgb(143, 141, 141); border-right-color: rgb(143, 141, 141); border-top-color: rgb(143, 141, 141); border-bottom-color: rgb(143, 141, 141);">
+                        <ui:VisualElement name="testingItems" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); margin-top: 6px;" />
+                        <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row-reverse; padding-top: 0; margin-top: 0;">
+                            <ui:Button text="Add Item" display-tooltip-when-elided="true" name="AddTestingItem" style="width: 80px; white-space: nowrap; -unity-text-align: middle-center; height: 19px;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement style="flex-grow: 1; background-color: rgba(0, 0, 0, 0); flex-direction: row; justify-content: center; align-self: center;">
+                        <ui:Button text="Add New Config" name="btnAddNew" style="background-color: rgb(106, 106, 106); color: rgb(240, 240, 240); width: 154px; -unity-text-outline-color: rgba(106, 106, 106, 0);" />
+                        <ui:Button text="Remove All configs" name="btnRemoveAll" style="background-color: rgb(106, 106, 106); color: rgb(240, 240, 240); width: 154px;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="testingParameters" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0);" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

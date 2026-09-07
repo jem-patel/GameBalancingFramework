@@ -1,0 +1,393 @@
+{
+    "DatabaseName": "_1_Soccer_Pareto_",
+    "DatabaseNameGenerated": "_1_Soccer_Pareto_Testing_Arithmetic",
+    "MaxGenerations": 1000,
+    "TestingMaxReruns": 100,
+    "MaxRunCount": 5,
+    "CompleteXSuccessfulRuns": 5,
+    "CustomTableName": "Testing",
+    "OverrideTableName": false,
+    "FrameworkMode": "TESTING",
+    "BalancingMode": "Multi-Objective",
+    "MultiObjectiveMode": "Scalarised",
+    "EvaluationScoreTolerance": 0.009999999776482582,
+    "TestingMode": "",
+    "ignoreConcurrentRuns": false,
+    "populationSize": 200,
+    "mutationRate": 0.20000000298023225,
+    "elitism": 20,
+    "RepeatEntireTest": 10,
+    "GenerateXCandidates": 10,
+    "ConcurrentFailedCandidates": 5,
+    "MaxCandidates": 30,
+    "GeneratedParameterPrecison": 3,
+    "AutoRun": true,
+    "MultiObjectiveEvaluationMethod": "MaxMin (Maximise Minimise)",
+    "TestingAggregationMethods": [
+        "Arithmetic Mean (Simple Average)",
+        "MaxMin (Maximise Minimise)"
+    ],
+    "softmaxFactor": 1.0,
+    "threshold": 0.5,
+    "allWatchVariableOptions": [],
+    "watchVariableOptions": [
+        "m_KickPowerForce",
+        "m_Existential",
+        "m_LateralSpeed",
+        "m_ForwardSpeed",
+        "m_StrikerLateralSpeed",
+        "m_StrikerForwardSpeed",
+        "m_OtherLateralSpeed",
+        "m_OtherForwardSpeed",
+        "m_GoalieLateralSpeed",
+        "m_GoalieForwardSpeed"
+    ],
+    "objectiveAllWatchVariableOptions": [],
+    "objectiveWatchVariableOptions": [
+        "m_PurpleTeamGoals",
+        "m_BlueTeamGoals",
+        "m_TotalGoals",
+        "elapsedTime",
+        "m_TimeBetweenPurpleGoals",
+        "m_TimeBetweenBlueGoals",
+        "m_TimeBetweenAllGoals"
+    ],
+    "_balancerConfigItemGroupData": [
+        {
+            "script": {
+                "instanceID": 22976
+            },
+            "scriptClassName": "AgentSoccer, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "Title": "AgentSoccer",
+            "DefaultMinBound": 0.0,
+            "DefaultMaxBound": 0.0,
+            "balancerConfigItemData": [
+                {
+                    "enabled": true,
+                    "watchVariable": "m_StrikerLateralSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 0.10000000149011612,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 0.5860000252723694,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_StrikerForwardSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 0.10000000149011612,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 0.8960000276565552,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_GoalieLateralSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 0.10000000149011612,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 1.2039999961853028,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_GoalieForwardSpeed",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 0.10000000149011612,
+                    "MaxBound": 3.0,
+                    "CurrentValue": 0.7329999804496765,
+                    "BestValue": 0.0
+                },
+                {
+                    "enabled": true,
+                    "watchVariable": "m_KickPowerForce",
+                    "dataType": "FLOAT",
+                    "SQLType": "Float",
+                    "MinBound": 0.10000000149011612,
+                    "MaxBound": 2.0,
+                    "CurrentValue": 1.4320000410079957,
+                    "BestValue": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "_balancerConfigObjectiveItemGroupData": [
+        {
+            "script": {
+                "instanceID": 25006
+            },
+            "scriptClassName": "SoccerEnvController, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+            "balancerConfigObjectiveItemData": [
+                {
+                    "enabled": true,
+                    "permutationId": "P",
+                    "objectiveVariableName": "m_PurpleTeamGoals",
+                    "maximisedMinimised": true,
+                    "lowerBound": 5.0,
+                    "upperBound": 25.0,
+                    "minBound": 0.0,
+                    "maxBound": 25.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "B",
+                    "objectiveVariableName": "m_BlueTeamGoals",
+                    "maximisedMinimised": true,
+                    "lowerBound": 5.0,
+                    "upperBound": 25.0,
+                    "minBound": 0.0,
+                    "maxBound": 25.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "T",
+                    "objectiveVariableName": "m_TotalGoals",
+                    "maximisedMinimised": true,
+                    "lowerBound": 5.0,
+                    "upperBound": 25.0,
+                    "minBound": 0.0,
+                    "maxBound": 25.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "U",
+                    "objectiveVariableName": "m_TimeBetweenPurpleGoals",
+                    "maximisedMinimised": false,
+                    "lowerBound": 5.0,
+                    "upperBound": 9.0,
+                    "minBound": 0.0,
+                    "maxBound": 60.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "L",
+                    "objectiveVariableName": "m_TimeBetweenBlueGoals",
+                    "maximisedMinimised": false,
+                    "lowerBound": 5.0,
+                    "upperBound": 9.0,
+                    "minBound": 0.0,
+                    "maxBound": 60.0,
+                    "weight": 0.0
+                },
+                {
+                    "enabled": true,
+                    "permutationId": "G",
+                    "objectiveVariableName": "m_TimeBetweenAllGoals",
+                    "maximisedMinimised": false,
+                    "lowerBound": 3.0,
+                    "upperBound": 5.0,
+                    "minBound": 0.0,
+                    "maxBound": 60.0,
+                    "weight": 0.0
+                }
+            ],
+            "_serializedconfigScript": "",
+            "_serializedscript": ""
+        }
+    ],
+    "totalConfigItems": 5,
+    "useWeights": false,
+    "_balancerConfigTestingItem": [
+        {
+            "enabled": true,
+            "variable": "m_StrikerLateralSpeed",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 2.4040000438690187
+                },
+                {
+                    "value": 0.13899999856948853
+                },
+                {
+                    "value": 0.13899999856948853
+                },
+                {
+                    "value": 0.2919999957084656
+                },
+                {
+                    "value": 0.6840000152587891
+                },
+                {
+                    "value": 1.7309999465942383
+                },
+                {
+                    "value": 1.9509999752044678
+                },
+                {
+                    "value": 1.9509999752044678
+                },
+                {
+                    "value": 1.9509999752044678
+                },
+                {
+                    "value": 1.9509999752044678
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_StrikerForwardSpeed",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 2.4690001010894777
+                },
+                {
+                    "value": 2.4690001010894777
+                },
+                {
+                    "value": 2.5969998836517336
+                },
+                {
+                    "value": 2.3570001125335695
+                },
+                {
+                    "value": 2.8010001182556154
+                },
+                {
+                    "value": 2.8010001182556154
+                },
+                {
+                    "value": 2.8010001182556154
+                },
+                {
+                    "value": 2.8010001182556154
+                },
+                {
+                    "value": 2.8010001182556154
+                },
+                {
+                    "value": 2.8010001182556154
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_GoalieLateralSpeed",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 1.6449999809265137
+                },
+                {
+                    "value": 1.6449999809265137
+                },
+                {
+                    "value": 1.0180000066757203
+                },
+                {
+                    "value": 1.0180000066757203
+                },
+                {
+                    "value": 1.0180000066757203
+                },
+                {
+                    "value": 2.4639999866485597
+                },
+                {
+                    "value": 2.934999942779541
+                },
+                {
+                    "value": 2.934999942779541
+                },
+                {
+                    "value": 2.934999942779541
+                },
+                {
+                    "value": 2.934999942779541
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_GoalieForwardSpeed",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 1.0
+                },
+                {
+                    "value": 1.0779999494552613
+                },
+                {
+                    "value": 1.0779999494552613
+                },
+                {
+                    "value": 1.4149999618530274
+                },
+                {
+                    "value": 1.4149999618530274
+                },
+                {
+                    "value": 1.4149999618530274
+                },
+                {
+                    "value": 1.4149999618530274
+                },
+                {
+                    "value": 1.4149999618530274
+                },
+                {
+                    "value": 1.6959999799728394
+                },
+                {
+                    "value": 1.6959999799728394
+                }
+            ]
+        },
+        {
+            "enabled": true,
+            "variable": "m_KickPowerForce",
+            "value": 0.0,
+            "itemIndex": 0,
+            "balancerConfigTestingValue": [
+                {
+                    "value": 1.5540000200271607
+                },
+                {
+                    "value": 1.5540000200271607
+                },
+                {
+                    "value": 0.875
+                },
+                {
+                    "value": 0.875
+                },
+                {
+                    "value": 0.875
+                },
+                {
+                    "value": 0.875
+                },
+                {
+                    "value": 1.9170000553131104
+                },
+                {
+                    "value": 1.9170000553131104
+                },
+                {
+                    "value": 1.9170000553131104
+                },
+                {
+                    "value": 1.9170000553131104
+                }
+            ]
+        }
+    ],
+    "SelectDatabase": "_1_Soccer_Pareto_Balancing_MaxMin"
+}

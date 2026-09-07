@@ -1,0 +1,8 @@
+﻿SessionId,GameName,SceneName,ParticipantId,Attempt,StartedUtc,CompletedUtc,EnvironmentCount,ObjectivesMet,TotalObjectives,OverallScore,AllObjectivesMet
+"f4d843607bf14764a09edd3139b5bddc","Match3 - Deterministic","Match3 - Deterministic","P001",1,"2026-09-05T01:00:54.6335108Z","2026-09-05T01:01:55.1973546Z",5,2,4,0.9076,0
+"f9f7aff6af9c400e8604995e5d863fb8","Match3 - Deterministic","Match3 - Deterministic","P001",2,"2026-09-05T01:02:15.2038025Z","2026-09-05T01:03:15.8453738Z",5,3,4,0.85,0
+"f4fef246e8f4498398efe5000568fb3e","Match3 - Deterministic","Match3 - Deterministic","P001",3,"2026-09-05T01:03:58.7665872Z","2026-09-05T01:04:59.3805481Z",5,3,4,0.788,0
+"e04631ff767b4dbca88a4abb3df8602c","Match3 - Deterministic","Match3 - Deterministic","P001",4,"2026-09-05T01:05:25.3152899Z","2026-09-05T01:06:26.6126428Z",5,3,4,0.936,0
+"e7b726b24eb744b198ba3eaf5f5c64e7","Match3 - Deterministic","Match3 - Deterministic","P001",5,"2026-09-05T01:10:23.2198631Z","2026-09-05T01:11:23.7853610Z",5,3,4,0.946,0
+"f4afb1950cec4c09a002c5b22946c8d0","Match3 - Deterministic","Match3 - Deterministic","P001",6,"2026-09-05T01:16:17.7932960Z","2026-09-05T01:17:18.4593577Z",5,3,4,0.985,0
+"05543d0dab714ba88e28e9105605a819","Match3 - Deterministic","Match3 - Deterministic","P001",7,"2026-09-05T01:17:43.7320490Z","2026-09-05T01:18:44.6057180Z",5,3,4,0.991,1

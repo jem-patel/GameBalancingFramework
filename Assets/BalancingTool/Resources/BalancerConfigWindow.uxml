@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/BalancingTool/Editor/DragAndDropWindow.uss?fileID=7433441132597879392&amp;guid=34d668610100f594bbed5e40e9fd4263&amp;type=3#DragAndDropWindow" />
+    <ui:VisualElement name="Screen" style="height: 100%; width: 100%;">
+        <ui:VisualElement style="flex-direction: row-reverse; align-items: center; height: auto; justify-content: flex-start;">
+            <ui:Toggle name="ToggleEnableSQL" value="true" style="display: flex; width: 14px; justify-content: flex-start; height: 14px; flex-direction: column;" />
+            <ui:Label text="Enable SQL Type" display-tooltip-when-elided="true" style="width: 101px;" />
+            <ui:VisualElement style="flex-direction: row; align-items: center; height: auto;" />
+        </ui:VisualElement>
+        <ui:VisualElement name="space" style="flex-direction: row-reverse; align-items: center; height: 20px; justify-content: flex-start;" />
+        <ui:ListView focusable="true" name="ItemArea" reorderable="true" reorder-mode="Animated" show-add-remove-footer="false" show-foldout-header="false" show-bound-collection-size="false" virtualization-method="DynamicHeight" />
+        <ui:VisualElement style="height: auto; width: 100%; flex-direction: row-reverse; align-items: stretch; padding-top: 1px; padding-bottom: 1px;">
+            <ui:Button text="Add Group" display-tooltip-when-elided="true" name="AddGroup" style="width: 80px; white-space: nowrap; -unity-text-align: middle-center; height: 20px;" />
+        </ui:VisualElement>
+        <ui:VisualElement style="height: 50px; width: 100%; flex-direction: row-reverse; align-items: center; padding-bottom: 1px; padding-top: 1px;">
+            <ui:Button text="Generate Template" display-tooltip-when-elided="true" style="width: 124px; white-space: nowrap; -unity-text-align: middle-center; height: initial;" />
+            <ui:Button text="Save" display-tooltip-when-elided="true" name="Save" style="width: 80px; white-space: nowrap; -unity-text-align: middle-center; height: initial;" />
+            <ui:DropdownField index="-1" choices="System.Collections.Generic.List`1[System.String]" name="FileType" style="flex-direction: row; justify-content: flex-start; align-items: center; position: relative; top: auto; height: auto; width: 92px; visibility: visible; opacity: 0.4;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

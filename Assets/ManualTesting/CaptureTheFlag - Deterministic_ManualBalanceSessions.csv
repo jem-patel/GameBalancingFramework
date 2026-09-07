@@ -1,0 +1,2 @@
+﻿SessionId,GameName,SceneName,ParticipantId,Attempt,StartedUtc,CompletedUtc,EnvironmentCount,ObjectivesMet,TotalObjectives,OverallScore,AllObjectivesMet
+"15986ec7dc2a40668062551a5a1d81b0","CaptureTheFlag - Deterministic","CaptureTheFlag - Deterministic","P001",1,"2026-09-07T20:28:59.1576388Z","2026-09-07T20:29:57.9603642Z",5,3,6,0.897,0

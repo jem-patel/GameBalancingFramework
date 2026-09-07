@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Item" style="flex-direction: row; width: 105%; justify-content: flex-start; overflow: hidden; position: relative; height: 20px;">
+        <ui:Toggle name="enabled" value="true" style="flex-direction: row; justify-content: center;" />
+        <ui:DropdownField index="-1" choices="System.Collections.Generic.List`1[System.String]" name="variable" tooltip="Variable" style="width: 177px; min-width: 156px; justify-content: flex-start; align-self: auto; max-width: 300px; align-items: stretch;" />
+        <ui:DropdownField index="-1" choices="System.Collections.Generic.List`1[System.String]" name="DataType" style="width: 106px;" />
+        <ui:DropdownField index="-1" choices="System.Collections.Generic.List`1[System.String]" name="SQLType" style="width: 106px;" />
+        <ui:FloatField value="0" name="minBound" hide-placeholder-on-focus="false" style="width: 50px;" />
+        <ui:FloatField value="0" name="maxBound" hide-placeholder-on-focus="false" style="width: 50px;" />
+        <ui:Button text="Delete" display-tooltip-when-elided="true" name="DeleteButton" style="width: 55px;" />
+    </ui:VisualElement>
+</ui:UXML>

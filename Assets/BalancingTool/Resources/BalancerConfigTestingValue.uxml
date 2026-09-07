@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Item" style="flex-direction: row; width: 105%; justify-content: flex-start; overflow: hidden; position: relative; height: 20px;">
+        <ui:Toggle name="enabled" value="true" focusable="true" style="flex-direction: row; justify-content: center; margin-left: 11px; opacity: 1; visibility: hidden;" />
+        <ui:Label tabindex="-1" text="40" display-tooltip-when-elided="true" name="ElementID" style="-unity-text-align: middle-left; margin-right: 4px; width: 20px;" />
+        <ui:FloatField value="0" name="value" hide-placeholder-on-focus="true" placeholder-text="value" style="width: 86px;" />
+        <ui:Button text="Delete" display-tooltip-when-elided="true" name="DeleteButton" style="width: 55px;" />
+    </ui:VisualElement>
+</ui:UXML>

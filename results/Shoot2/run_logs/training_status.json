@@ -1,0 +1,65 @@
+{
+    "TopDown": {
+        "checkpoints": [
+            {
+                "steps": 999942,
+                "file_path": "results\\Shoot2\\TopDown\\TopDown-999942.onnx",
+                "reward": 1.1881720430107527,
+                "creation_time": 1651628491.2426736,
+                "auxillary_file_paths": [
+                    "results\\Shoot2\\TopDown\\TopDown-999942.pt"
+                ]
+            },
+            {
+                "steps": 1999989,
+                "file_path": "results\\Shoot2\\TopDown\\TopDown-1999989.onnx",
+                "reward": 3.0,
+                "creation_time": 1651634618.5476806,
+                "auxillary_file_paths": [
+                    "results\\Shoot2\\TopDown\\TopDown-1999989.pt"
+                ]
+            },
+            {
+                "steps": 2999992,
+                "file_path": "results\\Shoot2\\TopDown\\TopDown-2999992.onnx",
+                "reward": 3.0,
+                "creation_time": 1651641144.069785,
+                "auxillary_file_paths": [
+                    "results\\Shoot2\\TopDown\\TopDown-2999992.pt"
+                ]
+            },
+            {
+                "steps": 3999993,
+                "file_path": "results\\Shoot2\\TopDown\\TopDown-3999993.onnx",
+                "reward": 2.9560185185185186,
+                "creation_time": 1651647510.000062,
+                "auxillary_file_paths": [
+                    "results\\Shoot2\\TopDown\\TopDown-3999993.pt"
+                ]
+            },
+            {
+                "steps": 4845372,
+                "file_path": "results\\Shoot2\\TopDown\\TopDown-4845372.onnx",
+                "reward": 3.0,
+                "creation_time": 1651652953.8134863,
+                "auxillary_file_paths": [
+                    "results\\Shoot2\\TopDown\\TopDown-4845372.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 4845372,
+            "file_path": "results\\Shoot2\\TopDown.onnx",
+            "reward": 3.0,
+            "creation_time": 1651652953.8134863,
+            "auxillary_file_paths": [
+                "results\\Shoot2\\TopDown\\TopDown-4845372.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.27.0",
+        "torch_version": "1.11.0+cpu"
+    }
+}

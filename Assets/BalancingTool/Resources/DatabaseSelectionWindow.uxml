@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DatabaseSelectionWindow.uss" />
+    <ui:VisualElement class="database-window">
+        <ui:Label text="Choose a database" class="database-title" />
+        <ui:VisualElement class="database-toolbar">
+            <ui:TextField name="DatabaseSearch" label="Search" class="database-search" />
+            <ui:Button name="RefreshDatabases" text="Refresh" class="database-refresh" />
+        </ui:VisualElement>
+        <ui:Label name="DatabaseStatus" text="Loading databases…" class="database-status" />
+        <ui:ScrollView name="DatabaseList" mode="Vertical" class="database-list" />
+        <ui:VisualElement class="database-footer">
+            <ui:Button name="CancelDatabaseSelection" text="Cancel" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

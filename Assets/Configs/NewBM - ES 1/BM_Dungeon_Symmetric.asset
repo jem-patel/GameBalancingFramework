@@ -1,0 +1,272 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8f8ef1fdc0974a70aa22fffb7a5410d, type: 3}
+  m_Name: BM_Dungeon_Symmetric
+  m_EditorClassIdentifier: 
+  balancerConfigurations:
+  - {fileID: 4194230028996821260}
+--- !u!114 &4194230028996821260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73e108e47a0094cd581b87f23a40ae15, type: 3}
+  m_Name: DungeonConfig
+  m_EditorClassIdentifier: 
+  DatabaseName: _1_DungeonEscape_Sym
+  DatabaseNameGenerated: _1_DungeonEscape_Sym_Balancing_MaxMin
+  MaxGenerations: 1000
+  TestingMaxReruns: 100
+  MaxRunCount: 5
+  CompleteXSuccessfulRuns: 5
+  CustomTableName: 
+  OverrideTableName: 0
+  FrameworkMode: BALANCING
+  BalancingMode: Multi-Objective
+  MultiObjectiveMode: Scalarised
+  EvaluationScoreTolerance: 0.01
+  TestingMode: NONE
+  ignoreConcurrentRuns: 0
+  populationSize: 200
+  mutationRate: 0.2
+  elitism: 20
+  RepeatEntireTest: 10
+  GenerateXCandidates: 10
+  ConcurrentFailedCandidates: 5
+  MaxCandidates: 30
+  GeneratedParameterPrecison: 3
+  AutoRun: 1
+  MultiObjectiveEvaluationMethod: MaxMin (Maximise Minimise)
+  TestingAggregationMethods:
+  - Arithmetic Mean (Simple Average)
+  - MaxMin (Maximise Minimise)
+  softmaxFactor: 1
+  threshold: 0.5
+  allWatchVariableOptions: []
+  watchVariableOptions:
+  - m_DragonRunSpeed
+  - m_DragonRotationSpeed
+  objectivesAllWatchVariableOptions: []
+  objectivesWatchVariableOptions:
+  - m_LevelEndTime
+  - m_ActiveDragons
+  - m_ActiveAgents
+  - m_RemainingDragons
+  - m_RemainingAgents
+  _balancerConfigItemGroupData:
+  - script: {fileID: 11500000, guid: 7f0d060d8c3074edf80fc69e847d4c60, type: 3}
+    scriptClassName: DungeonEscapeEnvController, Assembly-CSharp, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    Title: DungeonEscapeEnvController
+    DefaultMinBound: 1
+    DefaultMaxBound: 3
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_ActiveDragons
+      dataType: INT
+      SQLType: Int
+      MinBound: 1
+      MaxBound: 3
+      CurrentValue: 1
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_ActiveAgents
+      dataType: INT
+      SQLType: Int
+      MinBound: 2
+      MaxBound: 5
+      CurrentValue: 3
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  - script: {fileID: 11500000, guid: e5ed63dbfa25542ecb8bc013adfba183, type: 3}
+    scriptClassName: PushBlockSettings, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    Title: PushBlockSettings
+    DefaultMinBound: 0.1
+    DefaultMaxBound: 15
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_AgentRunSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 1
+      MaxBound: 15
+      CurrentValue: 5
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_AgentRotationSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 1
+      MaxBound: 30
+      CurrentValue: 15
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  - script: {fileID: 11500000, guid: 9685bac759362440ea71765cdece3305, type: 3}
+    scriptClassName: SimpleNPC, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    Title: SimpleNPC
+    DefaultMinBound: 1
+    DefaultMaxBound: 30
+    balancerConfigItemData:
+    - enabled: 1
+      watchVariable: m_DragonRunSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 1
+      MaxBound: 10
+      CurrentValue: 3
+      BestValue: 0
+    - enabled: 1
+      watchVariable: m_DragonRotationSpeed
+      dataType: FLOAT
+      SQLType: Float
+      MinBound: 1
+      MaxBound: 30
+      CurrentValue: 10
+      BestValue: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  _balancerConfigObjectiveItemGroupData:
+  - script: {fileID: 11500000, guid: 7f0d060d8c3074edf80fc69e847d4c60, type: 3}
+    scriptClassName: DungeonEscapeEnvController, Assembly-CSharp, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+    balancerConfigObjectiveItemData:
+    - enabled: 1
+      permutationId: T
+      objectiveVariableName: m_LevelEndTime
+      maximisedMinimised: 0
+      lowerBound: 4
+      upperBound: 6
+      minBound: 0
+      maxBound: 15
+      weight: 0
+    - enabled: 1
+      permutationId: D
+      objectiveVariableName: m_RemainingDragons
+      maximisedMinimised: 0
+      lowerBound: 0
+      upperBound: 2
+      minBound: 0
+      maxBound: 3
+      weight: 0
+    - enabled: 1
+      permutationId: A
+      objectiveVariableName: m_RemainingAgents
+      maximisedMinimised: 1
+      lowerBound: 1
+      upperBound: 5
+      minBound: 0
+      maxBound: 5
+      weight: 0
+    _serializedconfigScript: 
+    _serializedscript: 
+  totalConfigItems: 12
+  useWeights: 0
+  _balancerConfigTestingItem:
+  - enabled: 1
+    variable: m_ActiveDragons
+    value: 2.351026
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+    - value: 1
+  - enabled: 1
+    variable: m_ActiveAgents
+    value: 17.143856
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 5
+    - value: 3
+    - value: 3
+    - value: 5
+    - value: 3
+    - value: 3
+    - value: 4
+    - value: 4
+    - value: 3
+    - value: 3
+  - enabled: 1
+    variable: m_AgentRunSpeed
+    value: 7.600561
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 5
+    - value: 9.264
+    - value: 3.081
+    - value: 1.803
+    - value: 1.803
+    - value: 1.803
+    - value: 1.803
+    - value: 1.803
+    - value: 1.803
+    - value: 1.803
+  - enabled: 1
+    variable: m_AgentRotationSpeed
+    value: 24.37515
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 15
+    - value: 17.207
+    - value: 28.743
+    - value: 21.301
+    - value: 2.45
+    - value: 2.45
+    - value: 10.423
+    - value: 25.64
+    - value: 17.631
+    - value: 17.631
+  - enabled: 1
+    variable: m_DragonRunSpeed
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 1.056
+    - value: 1.056
+    - value: 1.056
+    - value: 1.056
+    - value: 1.056
+    - value: 1.194
+    - value: 6.255
+    - value: 6.255
+    - value: 5.306
+    - value: 8.771
+  - enabled: 1
+    variable: m_DragonRotationSpeed
+    value: 0
+    itemIndex: 0
+    balancerConfigTestingValue:
+    - value: 10
+    - value: 12.976
+    - value: 12.976
+    - value: 16.052
+    - value: 7.726
+    - value: 7.726
+    - value: 6.612
+    - value: 10.153
+    - value: 10.153
+    - value: 22.392
+  SelectDatabase: _1_DungeonEscape_Asym_Pareto_Balancing_MaxMin_Successes
