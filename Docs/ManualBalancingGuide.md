@@ -61,13 +61,12 @@ The **first simulation for each game is the baseline**.
 Before changing anything:
 
 1. Enter your supplied **Participant ID** (`P1`–`P5`).
-2. Check the values in **Values to Balance** against the table for that game below.
-3. If any value is different, enter the listed **Initial Value**.
-4. Click **Apply Values to Scene**.
-5. Click **Simulate Once** immediately afterwards.
-6. Observe the game while it runs if useful.
-7. Review the result when the simulation finishes.
-8. **Only after this baseline run should you start changing values.**
+2. Click **Reload Defaults** button to set the inial values
+5. Click **Apply Values to Scene**. (this may be skipped as simulate once now applies before simulating)
+6. Click **Simulate Once** immediately afterwards.
+7. Observe the game while it runs if useful.
+8. Review the result when the simulation finishes.
+9. **Only after this baseline run should you start changing values.**
 
 ![Participant ID and Values to Balance](images/manual-balancing/03-participant-and-values.png)
 
@@ -145,10 +144,9 @@ For every new attempt:
 
 Repeat until:
 
-- the game reports **Balanced**, or
+- the game reports **Balanced** **Yes** in the previous attemts table in the Manual Balance UI, or
 - you decide you do not want to make any more attempts.
 
-There is **no required number of attempts**, and you are **not required to achieve Balanced**.
 
 ![Apply Values to Scene, Simulate Once, and Restart Manual Process](images/manual-balancing/04-apply-and-simulate.png)
 
@@ -168,11 +166,6 @@ There is **no required number of attempts**, and you are **not required to achie
 | **Restart Manual Process** | Clears the current temporary run state but keeps your Participant ID, entered values, Previous Attempts, and saved CSV data. |
 | **Refresh History** | Reloads the Previous Attempts table from the saved result files. |
 | **Reapply** | Loads a saved Previous Attempt's parameter values back into Values to Balance and applies them to the current scene. |
-
-> [!IMPORTANT]
-> Changing a value is not enough by itself. For every attempt use:
->
-> **Apply Values to Scene → Simulate Once**
 
 ---
 
