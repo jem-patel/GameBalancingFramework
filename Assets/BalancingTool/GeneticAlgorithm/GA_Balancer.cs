@@ -227,6 +227,22 @@ public class GA_Balancer : MonoBehaviour
         if (modeManager.balancingMode == ModeManager.BalancingMode.TESTING)
         {
             testingRuns = GetTestingBatchCount();
+
+            if (SequentialTestingRepairRunner.ExplicitRepairLaunchRequested)
+            {
+                try
+                {
+                    int mappingCount = PrepareAutomatedTestingGeneMappings();
+                    Debug.Log(
+                        $"[Testing Repair] Prepared {mappingCount} gene mapping(s) " +
+                        "before repair validation.");
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogError(
+                        $"[Testing Repair] Could not prepare gene mappings: {exception}");
+                }
+            }
         }
         else if (modeManager.balancingMode == ModeManager.BalancingMode.BALANCING)
         {
@@ -432,8 +448,11 @@ public class GA_Balancer : MonoBehaviour
         if (IsManualRunActive)
             return;
 
-        if (SequentialBalancingExperimentRunner.ExplicitSequentialLaunchRequested)
+        if (SequentialBalancingExperimentRunner.ExplicitSequentialLaunchRequested ||
+            SequentialTestingRepairRunner.ExplicitRepairLaunchRequested)
+        {
             return;
+        }
 
         if (modeManager.balancingMode == ModeManager.BalancingMode.BALANCING)
         {
@@ -1286,7 +1305,19 @@ public class GA_Balancer : MonoBehaviour
         runManager.run = Mathf.Max(1, candidateIndex);
         runManager.InitBalanacingDatabase();
     }
+    public int PrepareAutomatedTestingGeneMappings()
+    {
+        EnsureAutomationDependencies(requireGeneticAlgorithm: true);
 
+        int mappingCount = balancerManager?.combinedIndexs?.Count ?? 0;
+        if (mappingCount <= 0)
+        {
+            throw new InvalidOperationException(
+                "Automated testing gene mappings could not be initialised.");
+        }
+
+        return mappingCount;
+    }
     public void BeginAutomatedTesting(
         string testingDatabaseName,
         string successfulBalancingDatabaseName,
@@ -2331,14 +2362,21 @@ public class GA_Balancer : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError($"[Testing DB] Failed to persist test configuration " +
+                Debug.LogError(
+                    $"[Testing DB] Failed to persist test configuration " +
                     $"{runManager.testRun}: {ex}");
 
                 currentState = SimulationState.Idle;
 
-                // Only cancel automation state if this was an automated pass
-                if (automatedTestingActive)
+                bool failedAutomatedTesting = automatedTestingActive;
+                if (failedAutomatedTesting)
                     automatedTestingActive = false;
+
+                if (failedAutomatedTesting &&
+                    SequentialTestingRepairRunner.ExplicitRepairLaunchRequested)
+                {
+                    AutomatedTestingCompleted?.Invoke();
+                }
             }
             finally
             {
@@ -2369,7 +2407,11 @@ public class GA_Balancer : MonoBehaviour
         int precision)
     {
         if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
-            throw new FileNotFoundException("The testing JSON results file could not be found.", path);
+        {
+            throw new FileNotFoundException(
+                "The testing JSON results file could not be found.",
+                path);
+        }
 
         JArray jsonArray = await Task.Run(() =>
         {
@@ -2377,24 +2419,47 @@ public class GA_Balancer : MonoBehaviour
             return JArray.Parse(json);
         });
 
-        var writes = jsonArray
+        List<JObject> rows = jsonArray
             .OfType<JObject>()
-            .Select(jsonObject => WriteToDatabaseAsync(
-                database,
-                jsonObject.ToString(),
-                tableName,
-                precision))
             .ToList();
 
-        if (writes.Count == 0)
+        if (rows.Count == 0)
         {
-            Debug.LogWarning($"[Testing DB] No JSON rows were available for " +
+            Debug.LogWarning(
+                $"[Testing DB] No JSON rows were available for " +
                 $"{database}.{tableName}.");
             return 0;
         }
 
-        await Task.WhenAll(writes);
-        return writes.Count;
+        int writtenRows = 0;
+
+        foreach (JObject row in rows)
+        {
+            string rowJson = row.ToString();
+
+            try
+            {
+                await Task.Run(() =>
+                {
+                    CreateDatabaseTables.InsertDataOnlyOrThrow(
+                        database,
+                        rowJson,
+                        tableName,
+                        precision);
+                });
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError(
+                    $"[Testing DB] Confirmed SQL insert failure for " +
+                    $"{database}.{tableName}: {ex.Message}\nData: {rowJson}");
+                throw;
+            }
+
+            writtenRows++;
+        }
+
+        return writtenRows;
     }
 
 

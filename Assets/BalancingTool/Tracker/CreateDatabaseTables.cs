@@ -8,7 +8,7 @@ using System.Text;
 public class CreateDatabaseTables
 {
     static string connectionString = @"Server=(LocalDB)\MSSQLLocalDB;Initial Catalog=master;Trusted_Connection=True;User Id=admin;Password=admin;";
-   //static string connectionString = @"Server=127.0.0.1,1433;Initial Catalog=master;Trusted_Connection=True;User Id=admin;Password=admin;";
+    //static string connectionString = @"Server=127.0.0.1,1433;Initial Catalog=master;Trusted_Connection=True;User Id=admin;Password=admin;";
     public static void EnsureTableReady(string db, string tableName, JObject exampleJson, int precision)
     {
         System.Environment.SetEnvironmentVariable("DOTNET_SYSTEM_GLOBALIZATION_INVARIANT", "true");
@@ -77,61 +77,123 @@ public class CreateDatabaseTables
         }
     }
 
+    private static readonly object insertLock = new object();
+    private const int InsertRetryCount = 5;
 
-    public static void InsertDataOnly(string db, string jsonString, string tableName, int precision)
+    public static void InsertDataOnly(
+        string db,
+        string jsonString,
+        string tableName,
+        int precision)
     {
         try
         {
-            JObject jsonObject = JObject.Parse(jsonString);
-
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                connection.Open();
-                connection.ChangeDatabase(db);
-
-                using (SqlCommand insertDataCommand = new SqlCommand())
-                {
-                    insertDataCommand.Connection = connection;
-
-                    // Build INSERT INTO statement
-                    insertDataCommand.CommandText = $"INSERT INTO [{tableName}] (EntryDateTime";
-                    foreach (var property in jsonObject.Properties())
-                    {
-                        insertDataCommand.CommandText += $", [{property.Name}]";
-                    }
-
-                    insertDataCommand.CommandText += ") VALUES (@EntryDateTime";
-                    foreach (var property in jsonObject.Properties())
-                    {
-                        insertDataCommand.CommandText += $", @{property.Name}";
-                    }
-                    insertDataCommand.CommandText += ")";
-
-                    // Add EntryDateTime parameter
-                    insertDataCommand.Parameters.AddWithValue("@EntryDateTime", DateTime.Now);
-
-                    // Add each property as parameter
-                    foreach (var property in jsonObject.Properties())
-                    {
-                        string columnName = property.Name;
-                        float value = -1f;
-
-                        if (float.TryParse(property.Value.ToString(), out float parsedValue) && !float.IsNaN(parsedValue))
-                            value = parsedValue;
-
-                        insertDataCommand.Parameters.AddWithValue($"@{columnName}", value);
-                    }
-
-                    insertDataCommand.ExecuteNonQuery();
-                }
-            }
+            InsertDataOnlyOrThrow(db, jsonString, tableName, precision);
         }
         catch (Exception ex)
         {
-            UnityEngine.Debug.LogError($"[DB INSERT ERROR] Failed to insert into {db}.{tableName}: {ex.Message}");
+            UnityEngine.Debug.LogError(
+                $"[DB INSERT ERROR] Failed to insert into {db}.{tableName}: {ex.Message}");
         }
     }
-    
+
+    public static void InsertDataOnlyOrThrow(
+        string db,
+        string jsonString,
+        string tableName,
+        int precision)
+    {
+        JObject jsonObject = JObject.Parse(jsonString);
+
+        lock (insertLock)
+        {
+            for (int attempt = 1; attempt <= InsertRetryCount; attempt++)
+            {
+                try
+                {
+                    InsertDataOnlyOnce(db, jsonObject, tableName);
+                    return;
+                }
+                catch (SqlException ex)
+                {
+                    if (attempt >= InsertRetryCount)
+                        throw;
+
+                    int delayMs = 150 * attempt * attempt;
+                    UnityEngine.Debug.LogWarning(
+                        $"[DB INSERT RETRY] {db}.{tableName} attempt " +
+                        $"{attempt}/{InsertRetryCount} failed: {ex.Message}. " +
+                        $"Retrying in {delayMs} ms.");
+
+                    System.Threading.Thread.Sleep(delayMs);
+                }
+            }
+        }
+
+        throw new InvalidOperationException(
+            $"Insert into {db}.{tableName} ended without success or an exception.");
+    }
+
+    private static void InsertDataOnlyOnce(
+        string db,
+        JObject jsonObject,
+        string tableName)
+    {
+        using (SqlConnection connection = new SqlConnection(connectionString))
+        {
+            connection.Open();
+            connection.ChangeDatabase(db);
+
+            using (SqlCommand insertDataCommand = new SqlCommand())
+            {
+                insertDataCommand.Connection = connection;
+
+                insertDataCommand.CommandText =
+                    $"INSERT INTO [{tableName}] (EntryDateTime";
+
+                foreach (var property in jsonObject.Properties())
+                    insertDataCommand.CommandText += $", [{property.Name}]";
+
+                insertDataCommand.CommandText += ") VALUES (@EntryDateTime";
+
+                foreach (var property in jsonObject.Properties())
+                    insertDataCommand.CommandText += $", @{property.Name}";
+
+                insertDataCommand.CommandText += ")";
+
+                insertDataCommand.Parameters.AddWithValue(
+                    "@EntryDateTime",
+                    DateTime.Now);
+
+                foreach (var property in jsonObject.Properties())
+                {
+                    string columnName = property.Name;
+                    float value = -1f;
+
+                    if (float.TryParse(
+                            property.Value.ToString(),
+                            out float parsedValue) &&
+                        !float.IsNaN(parsedValue))
+                    {
+                        value = parsedValue;
+                    }
+
+                    insertDataCommand.Parameters.AddWithValue(
+                        $"@{columnName}",
+                        value);
+                }
+
+                int affectedRows = insertDataCommand.ExecuteNonQuery();
+                if (affectedRows != 1)
+                {
+                    throw new InvalidOperationException(
+                        $"Expected one inserted row in {db}.{tableName}, " +
+                        $"but SQL reported {affectedRows}.");
+                }
+            }
+        }
+    }
+
     public static void CopyTableToDatabase(string sourceDatabase, string targetDatabase, string tableName)
     {
         try
