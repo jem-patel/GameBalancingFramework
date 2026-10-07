@@ -31,6 +31,8 @@ Each game contains its own scene files and balancing configuration.
 
 The project includes a **Manual Balancer** that allows a participant to choose gameplay parameter values and test them against the same configured objectives used for the GBF comparison.
 
+[Watch Demo](Docs/videos/manual-balancing/demo.mp4)
+
 For the manual balancing study, participants:
 
 1. open the relevant game folder;

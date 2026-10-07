@@ -11,6 +11,8 @@ You may observe the game while each simulation is running.
 > [!IMPORTANT]
 > Make your own balancing decisions. The researcher can help with technical problems, but will not tell you which values to choose.
 
+[Watch Demo](videos/manual-balancing/demo.mp4)
+
 ---
 
 ## 1. Open the correct game scene
