@@ -1,4 +1,4 @@
-using GameBalancer.Framework;
+ï»¿using GameBalancer.Framework;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
@@ -11,6 +11,18 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Standalone repair/top-up runner for historical sequential testing tables.
+///
+/// This file deliberately does NOT require extra methods on GA_Balancer or
+/// CreateDatabaseTables. It uses GA_Balancer's existing BeginAutomatedDualTesting
+/// method to generate a temporary paired test sample, then copies only the missing
+/// number of rows into the original Arithmetic/MaxMin candidate tables.
+///
+/// Example: historical candidate has 45/100 rows in each table. With five active
+/// environments this runner asks GA_Balancer for 55 temporary rows, then appends
+/// exactly 55 rows to each historical table and verifies 100/100 afterwards.
+/// </summary>
 [DefaultExecutionOrder(10000)]
 public sealed class SequentialTestingRepairRunner : MonoBehaviour
 {
@@ -82,6 +94,7 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
     private const string BalancingSuffix = "_Balancing";
     private const string SuccessSuffix = "_Successes";
 
+    // Same LocalDB instance used by CreateDatabaseTables in this project.
     private const string MasterConnectionString =
         @"Server=(LocalDB)\MSSQLLocalDB;Initial Catalog=master;Trusted_Connection=True;User Id=admin;Password=admin;";
 
@@ -134,6 +147,9 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
 
     private void Start()
     {
+        // This component intentionally executes after the normal GA_Balancer Start().
+        // BeginAutomatedDualTesting() calls StopAllCoroutines(), which cancels any
+        // delayed normal startup coroutine before the repair simulation begins.
         if (ExplicitRepairLaunchRequested)
             BeginRepair();
     }
@@ -344,6 +360,9 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
             activeJob.MaxMinDatabase,
             activeJob.TableName);
 
+        // If a historical table has too many rows, preserve the earliest target rows
+        // and delete only the newest rows (highest identity Id values). This handles
+        // duplicate tail rows created by a restarted/overrun testing pass.
         if (arithmeticCurrent > targetRowsPerTable)
         {
             int rowsToTrim = arithmeticCurrent - targetRowsPerTable;
@@ -410,6 +429,9 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
 
         int maximumMissing = Mathf.Max(arithmeticMissing, maxMinMissing);
 
+        // GA_Balancer writes one row per active environment. Round up so an odd
+        // historical deficit (for example 52 missing with five environments) is
+        // still repairable; only the required subset is copied afterwards.
         activeSimulationRows =
             Mathf.CeilToInt(maximumMissing / (float)rowsPerBatch) * rowsPerBatch;
 
@@ -430,6 +452,8 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
 
         try
         {
+            // One exact historical candidate is supplied, so the temporary run is
+            // Candidate_01 regardless of the original historical candidate number.
             int sourceAttempt = Mathf.Max(
                 1,
                 activeJob.SourceAttemptIndex > 0
@@ -511,6 +535,8 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
                     "No historical rows have been copied.");
             }
 
+            // Copy each side independently. This safely handles unequal deficits,
+            // e.g. Arithmetic 45/100 and MaxMin 50/100.
             if (arithmeticMissing > 0)
             {
                 CopyRows(
@@ -561,6 +587,9 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
             activeTempArithmeticDatabase = null;
             activeTempMaxMinDatabase = null;
 
+            // Allow GA_Balancer's completion stack to fully unwind before the next
+            // temporary test starts. This prevents the old completion call from
+            // overwriting the next job's testing state.
             StartCoroutine(StartNextJobDeferred());
         }
         catch (Exception exception)
@@ -707,6 +736,9 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
                 SequentialExperimentResult candidateResult = null;
                 float[] genes = null;
 
+                // Exact historical DNA is needed only when we must generate new rows.
+                // A trim-only job never launches a simulation, so it can safely proceed
+                // without candidate DNA.
                 if (needsSimulation)
                 {
                     candidateResult = ResolveHistoricalCandidateResult(
@@ -1170,6 +1202,9 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
         IsRunning = false;
         activeJob = null;
 
+        // Failed GBRepair_* databases are intentionally left in SQL so their row
+        // counts can be inspected. They are not matched by the normal experiment
+        // prefix filter and therefore will not be treated as historical results.
         SetStatus(
             "Repair stopped. Historical target tables were not intentionally " +
             "overfilled; see Console and any GBRepair_* databases for diagnostics.");
@@ -1186,6 +1221,12 @@ public sealed class SequentialTestingRepairRunner : MonoBehaviour
         LastStatus = message ?? string.Empty;
         Debug.Log("[Testing Repair] " + LastStatus);
     }
+
+    // ---------------------------------------------------------------------
+    // Standalone SQL helpers. These replace the GetRowCount/GetDatabaseNames/
+    // GetTableNames/DatabaseExists methods that the previous repair file
+    // incorrectly expected CreateDatabaseTables to provide.
+    // ---------------------------------------------------------------------
 
     private static SqlConnection OpenMasterConnection()
     {
@@ -1574,7 +1615,7 @@ public sealed class SequentialTestingRepairRunnerEditor : UnityEditor.Editor
         UnityEditor.EditorGUILayout.LabelField(
             "Status",
             string.IsNullOrWhiteSpace(runner.LastStatus)
-                ? "—"
+                ? "-"
                 : runner.LastStatus,
             UnityEditor.EditorStyles.wordWrappedLabel);
     }
